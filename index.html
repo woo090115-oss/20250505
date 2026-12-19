@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>슨두와거누거누와슨두</title>
+<meta name="claude:search" content="두 사람의 추억을 모아두는 흑백 톤의 커플 아카이브 웹사이트. 홈의 디데이와 기념일, 날짜별 추억 타임라인과 날짜별 따로 기록 탭, 사진첩, 편지, 받은 선물 사진, 버킷리스트를 탭으로 오가며 보고 추가할 수 있다. 연애 기록장, 커플 다이어리 같은 형태.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111;--acc:#111;--onacc:#fff;--mute:#7a7a7a;--line:#e8e8e8;--soft:#f3f3f3;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;padding-bottom:84px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+h2{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0 0 6px;letter-spacing:-.02em}
+h3{margin:0;font-size:19px;line-height:1.35}
+.mute{color:var(--mute);margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #ddd;background:#fff;font-size:15px}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:600}
+.btn.s{min-height:36px;padding:0 13px;font-size:14px}
+input,textarea{font:inherit;font-size:16px;width:100%;padding:11px 13px;border:1px solid #ddd;border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+label{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+main section{padding:36px 0 56px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.noedit .edit{display:none!important}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+.scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="locked">
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;height:58px}
+.logo{font-weight:800;font-size:18px;color:var(--ink);text-decoration:none;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ico{flex:none;width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center}
+.ico:hover{background:var(--soft)}
+.sync{flex:none;border:0;background:var(--soft);color:var(--mute);font-size:12px;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.sync.on{color:var(--acc);font-weight:700}
+.sync.err{color:#c0392b}
+.mode{flex:none;display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #ccc;background:#fff;font-size:14px}
+.mode[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.editing [data-e]{outline:1.5px dashed #b5b5b5;outline-offset:2px;border-radius:4px;cursor:text}
+.editing [data-e]:focus{outline:2px solid var(--ink)}
+.editing [data-e]:empty::before{content:attr(data-ph);color:#aaa}
+.editbar{position:fixed;left:50%;top:66px;transform:translateX(-50%);z-index:25;background:var(--ink);color:#fff;font-size:13px;padding:7px 14px;border-radius:999px;white-space:nowrap}
+.editbar[hidden]{display:none}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 10px;color:#9a9a9a;text-decoration:none;font-size:11.5px;white-space:nowrap}
+.tabs a svg{width:22px;height:22px}
+.tabs a.on{color:var(--acc);font-weight:700}
+</style>
+<style>
+.locked header,.locked main,.locked footer,.locked .tabs{display:none}
+#lock{min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center}
+#lock[hidden]{display:none}
+#lock h1{font-size:26px;margin:0 0 6px}
+#lock form{width:100%;max-width:320px;margin:24px auto 0;display:grid;gap:10px}
+#lock input[type=password]{text-align:center;font-size:20px;letter-spacing:.2em}
+#lock .rem{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;color:var(--mute)}
+#lock .rem input{width:auto}
+#lk_msg{color:#c0392b;min-height:1.4em;margin:0;font-size:14px}
+</style>
+<div id="lock" hidden><div>
+  <svg width="40" height="36" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21s-9-5.6-9-12.2A5 5 0 0 1 12 5.5a5 5 0 0 1 9 3.3C21 15.4 12 21 12 21z" fill="#111"/></svg>
+  <h1>슨두와거누거누와슨두</h1><p class="mute">둘만 아는 비밀번호를 넣어주세요.</p>
+  <form id="lockForm"><input id="lk_pw" type="password" autocomplete="current-password" aria-label="비밀번호" placeholder="비밀번호">
+  <label class="rem"><input type="checkbox" id="lk_rem" checked>이 기기에서 기억하기</label>
+  <button class="btn p" id="lk_btn">열기</button><p id="lk_msg" role="alert"></p></form>
+</div></div>
+<header><div class="wrap bar">
+  <a class="logo" href="#home"><span id="logo" data-e="s|title" data-one>슨두와거누거누와슨두</span></a>
+  <button class="sync" id="syncBadge" data-act="syncPanel" hidden>내 폰만</button>
+  <button class="mode" id="modeBtn" data-act="mode" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg><span>수정</span></button>
+  <button class="ico" data-act="settings" aria-label="설정"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</div></header>
+<div class="editbar" id="editbar" hidden>수정 모드 · 점선 글자를 눌러 고치세요</div>
+<nav class="tabs" aria-label="탭"><div>
+  <a href="#home" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 6.6a4.4 4.4 0 0 1 8 2.8C20 15.1 12 20 12 20z"/></svg>홈</a>
+  <a href="#timeline" data-tab="timeline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><path d="M10 6h10M4 12h10M10 18h10"/></svg>추억</a>
+  <a href="#gallery" data-tab="gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>사진</a>
+  <a href="#letters" data-tab="letters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>편지</a>
+  <a href="#gifts" data-tab="gifts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="9" width="18" height="11" rx="1"/><path d="M3 13h18M12 9v11M12 9S10 4 7.5 5.5 9 9 12 9zm0 0s2-5 4.5-3.5S15 9 12 9z"/></svg>선물</a>
+  <a href="#plans" data-tab="plans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15.5l2 2 4-4"/></svg>계획</a>
+  <a href="#memo" data-tab="memo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 12h8M8 16h6"/></svg>메모</a>
+  <a href="#bucket" data-tab="bucket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>버킷</a>
+</div></nav>
+
+<main>
+<style>
+.hero{text-align:center;padding-top:44px!important}
+.names{display:flex;align-items:center;justify-content:center;gap:10px;font-size:20px;font-weight:600;margin:0 0 6px}
+.dday{color:var(--acc);font-size:clamp(84px,22vw,160px);font-weight:900;line-height:1;letter-spacing:-.05em;margin:0}
+.dday small{color:var(--ink);font-size:.36em;margin-right:6px;letter-spacing:-.02em;vertical-align:.9em}
+.since{margin:12px 0 28px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:520px;margin:0 auto 26px}
+.stats a{display:block;padding:16px 8px;border-radius:16px;background:var(--soft);text-decoration:none;color:var(--ink)}
+.stats b{display:block;font-size:28px;line-height:1.1;font-weight:800}
+.stats span{font-size:13px;color:var(--mute)}
+.next{display:grid;gap:8px;max-width:520px;margin:0 auto;text-align:left}
+.ms{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-radius:14px;border:1px solid var(--line)}
+.ms span{color:var(--mute);font-size:14px;margin-left:6px}
+.ms em{font-style:normal;font-weight:800;flex:none}
+.cal{max-width:520px;margin:0 auto 26px;text-align:center}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.calh b{font-size:19px}
+.calh button{width:44px;height:44px;border:0;background:none;border-radius:50%;font-size:20px}
+.calh button:hover{background:var(--soft)}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.cg .dw{font-size:12px;color:var(--mute);padding:4px 0}
+.cg .dw:first-child{color:#b33}
+.cd{border:0;background:none;padding:4px 0 2px;min-height:54px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:15px;color:var(--ink);border-radius:12px;cursor:pointer}
+.cd .n{width:30px;height:30px;display:grid;place-items:center;border-radius:50%}
+.cd.met .n{background:var(--acc);color:var(--onacc);font-weight:700}
+.cd.today .n{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.cd .an{font-size:9.5px;line-height:1.15;color:var(--acc);font-weight:700;max-width:100%;padding:0 1px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cd .dot{width:6px;height:6px;border-radius:50%;border:1.5px solid var(--acc)}
+.cd.sel{background:var(--soft)}
+.cdp{margin-top:10px;padding:16px;border-radius:16px;background:var(--soft);text-align:left}
+.cdh{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.cdh b{font-size:16px;margin-right:4px}
+.tag{font-size:12px;font-weight:700;color:var(--onacc);background:var(--acc);padding:2px 9px;border-radius:999px}
+.cdrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:var(--card);border-radius:12px;padding:11px 12px;margin-top:6px}
+.cdrow span{font-size:12px;color:var(--mute);flex:none}
+.cdrow b{flex:1;font-size:15px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cdrow em{font-style:normal;font-size:13px;flex:none}
+.calf{display:flex;justify-content:center;gap:16px;font-size:13px;color:var(--mute);margin-top:8px}
+.calf i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acc);margin-right:5px;vertical-align:-1px}
+.calf i.o{background:none;border:1.5px solid var(--acc);width:8px;height:8px}
+.calf u{text-decoration:none;color:var(--acc);font-weight:700;margin-right:4px}
+.recent{max-width:520px;margin:28px auto 0;text-align:left}
+.recent h3{font-size:16px;margin-bottom:10px}
+.recent a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.recent a span{color:var(--mute);font-size:14px;flex:none}
+</style>
+<section id="home" class="hero"><div class="wrap">
+  <p class="names"><span id="n1"></span><svg width="20" height="18" viewBox="0 0 24 22"><path d="M12 21s-9-5.6-9-12.2A5 5 0 0 1 12 5.5a5 5 0 0 1 9 3.3C21 15.4 12 21 12 21z" fill="var(--acc)"/></svg><span id="n2"></span></p>
+  <p class="dday"><small>D+</small><span id="dnum"></span></p>
+  <p class="since"><span id="sinceD"></span><span data-e="lab|since" data-one>부터 함께하고 있어요</span></p>
+  <div class="stats" id="stats"></div>
+  <div class="cal" id="cal"></div>
+  <div class="cal" id="calDay" style="margin-top:-14px"></div>
+  <div class="next" id="next"></div>
+  <div class="recent" id="recent"></div>
+</div></section>
+
+<style>
+.chips{margin-bottom:18px}
+.chips a{flex:none;padding:8px 14px;border-radius:999px;border:1px solid #ddd;color:var(--ink);text-decoration:none;font-size:14px;white-space:nowrap}
+.chips a.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.search{max-width:360px;margin-bottom:8px}
+.legend{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:14px 0 0;padding:0 2px}
+.anv{display:flex;justify-content:center;align-items:center;gap:8px;margin:12px 0;font-size:14px;position:relative;z-index:1}
+.anv span{background:var(--acc);color:var(--onacc);font-weight:700;padding:4px 12px;border-radius:999px}
+.anv small{color:var(--mute);background:var(--bg);padding:0 4px}
+.year{font-size:26px;font-weight:800;margin:26px 0 6px;text-align:center}
+.tl{position:relative;padding:0 30px}
+.tl::before,.tl::after{content:"";position:absolute;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl::before{left:7px}.tl::after{right:7px}
+.mem{position:relative;padding:18px 0 22px;border-bottom:1px solid var(--line)}
+.mem:last-child{border-bottom:0}
+.mem::before{content:"";position:absolute;z-index:1;top:24px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.mem.a::before{left:-30px}.mem.b::before{right:-30px;background:var(--acc)}
+.mem.b{text-align:right}
+.mem.b .phs,.mem.b .ops{justify-content:flex-end}
+.when{font-size:14px;color:var(--mute);margin-bottom:4px}
+.when b{color:var(--acc);font-weight:700;margin:0 6px}
+.place{font-size:14px;color:var(--mute);margin:3px 0 0}
+.txt{margin:10px 0 0;white-space:pre-wrap}
+.phs{display:flex;gap:8px;margin-top:12px;overflow-x:auto}
+.phs .ph>button:first-child{border:0;padding:0;background:none;display:block}
+.phs img{display:block;width:130px;height:130px;object-fit:cover;border-radius:10px;background:var(--soft)}
+.ops{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.morelink{display:inline-block;margin-top:10px;font-weight:600;color:var(--ink)}
+/* 따로 기록한 날 */
+.day .back{display:inline-block;color:var(--mute);text-decoration:none;margin-bottom:14px}
+.cover{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;display:block;background:var(--soft);margin-bottom:18px}
+.nocover{aspect-ratio:16/7;border-radius:18px;background:var(--soft);display:grid;place-items:center;color:var(--mute);margin-bottom:18px;text-align:center;padding:16px}
+.dmeta{color:var(--mute);margin:0 0 6px}
+.blk{margin-top:30px}
+.blk h3{font-size:17px;margin-bottom:10px}
+.plan{list-style:none;margin:0;padding:0;border-left:2px solid var(--acc)}
+.plan li{display:flex;gap:14px;padding:8px 0 8px 14px}
+.plan b{flex:none;min-width:70px}
+.story{white-space:pre-wrap;font-size:17px;line-height:1.75}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.note{border:1px solid var(--line);border-radius:16px;padding:16px}
+.note small{color:var(--mute)}
+.note p{margin:6px 0 0;font:24px/1.3 "Nanum Pen Script",cursive;white-space:pre-wrap}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+.pgrid .tile>button:first-child{border:0;padding:0;background:var(--soft);border-radius:10px;overflow:hidden;width:100%;height:100%;display:block}
+.pgrid img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:520px){.notes{grid-template-columns:minmax(0,1fr)}.pgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}}
+</style>
+<section id="timeline" hidden><div class="wrap">
+  <div class="head"><div><h2 data-e="lab|tl_h" data-one>우리의 추억</h2><p class="mute" data-e="lab|tl_p">'이 날 탭 만들기'를 누르면 그날만 따로 자세히 기록하는 탭이 생겨요.</p></div><button class="btn p" data-act="addMem">+ 추억 추가</button></div>
+  <div class="scroll chips" id="chips"></div>
+  <div id="tlAll">
+    <input class="search" id="q" type="search" placeholder="제목, 장소, 내용으로 찾기" aria-label="추억 검색">
+    <div class="legend"><span>○ <span id="lgA"></span>가 쓴 기록</span><span><span id="lgB"></span>가 쓴 기록 ●</span></div>
+    <div id="tl"></div>
+  </div>
+  <div id="dayView" class="day" hidden></div>
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.tile{position:relative;aspect-ratio:1/1}
+.tile>button:first-child{border:0;padding:0;background:var(--soft);border-radius:10px;overflow:hidden;width:100%;height:100%;position:relative;display:block}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile span{position:absolute;left:0;right:0;bottom:0;padding:18px 9px 7px;color:#fff;font-size:12px;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.55));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.whob{position:absolute;left:5px;top:5px;z-index:2;font-size:11px;font-weight:700;background:var(--acc);color:var(--onacc);padding:2px 7px;border-radius:999px}
+.rmx{position:absolute;top:5px;right:5px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:14px;line-height:1;z-index:2}
+.ph{position:relative;flex:none}
+.vbtn{position:relative;border:0;padding:0;background:#222;border-radius:10px;overflow:hidden;width:100%;height:100%;display:block;color:#fff}
+.vbtn img{width:100%;height:100%;object-fit:cover;display:block}
+.vbtn i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center;font-style:normal;font-size:16px;padding-left:3px}
+.phs .vid{width:130px;height:130px}
+.vframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;display:block;margin-top:12px}
+.mon{font-size:17px;margin:22px 0 10px}
+.mon small{color:var(--mute);font-weight:400;margin-left:6px}
+@media(max-width:480px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.tile span{display:none}}
+</style>
+<section id="gallery" hidden><div class="wrap">
+  <div class="head"><div><h2 data-e="lab|ga_h" data-one>사진첩</h2><p class="mute" data-e="lab|ga_p">앨범을 골라 보거나, 만난 날이 아니어도 사진을 올릴 수 있어요.</p></div><div class="ops" style="margin:0"><button class="btn" data-act="addVideo">+ 영상 올리기</button><button class="btn p" data-act="addAlbum">+ 사진 올리기</button></div></div>
+  <div class="scroll chips" id="galChips"></div>
+  <div id="grid"></div>
+</div></section>
+
+<style>
+.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.letter{text-align:left;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--card);display:flex;flex-direction:column;gap:8px;min-height:180px}
+.letter:hover{border-color:var(--acc)}
+.letter .to{font-size:14px;color:var(--mute)}
+.letter .body{font:24px/1.3 "Nanum Pen Script",cursive;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.letter .from{font-size:14px;text-align:right}
+.lfull{font:26px/1.45 "Nanum Pen Script",cursive;white-space:pre-wrap;margin:12px 0}
+</style>
+<section id="letters" hidden><div class="wrap">
+  <div class="head"><div><h2 data-e="lab|le_h" data-one>편지함</h2><p class="mute" data-e="lab|le_p">서로에게 남긴 말들.</p></div><button class="btn p" data-act="addLetter">+ 편지 쓰기</button></div>
+  <div class="letters" id="lt"></div>
+</div></section>
+
+<style>
+.gifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.gift{border:0;background:none;padding:0;text-align:left}
+.gift .im{aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--soft);display:grid;place-items:center;color:var(--mute);font-size:14px}
+.gift img{width:100%;height:100%;object-fit:cover;display:block}
+.gift b{display:block;margin-top:8px;font-size:15px;line-height:1.35}
+.gift small{color:var(--mute);font-size:13px}
+@media(max-width:480px){.gifts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="gifts" hidden><div class="wrap">
+  <div class="head"><div><h2 data-e="lab|gi_h" data-one>받은 선물</h2><p class="mute" data-e="lab|gi_p">서로 주고받은 선물을 사진으로 남겨요.</p></div><button class="btn p" data-act="addGift">+ 선물 올리기</button></div>
+  <div class="gifts" id="gf"></div>
+</div></section>
+
+<style>
+.prog{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.pbar{flex:1;height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .4s}
+.prog b{font-size:20px;flex:none}
+.bl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.bl li{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.chk{flex:none;width:44px;height:44px;border:0;background:none;display:grid;place-items:center;padding:0}
+.chk i{width:24px;height:24px;border-radius:50%;border:2px solid #bbb;display:grid;place-items:center}
+.done .chk i{background:var(--acc);border-color:var(--acc)}
+.done .chk i::after{content:"";width:9px;height:5px;border:2px solid var(--onacc);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.bl .t{flex:1}
+.done .t{color:var(--mute);text-decoration:line-through}
+.addb{display:flex;gap:8px;margin-top:16px;max-width:520px}
+.x{flex:none;width:36px;height:36px;border:0;background:none;color:var(--mute);border-radius:50%;font-size:18px}
+.x:hover{background:var(--soft);color:var(--ink)}
+.bsub{font-size:15px;color:var(--mute);margin:24px 0 6px}
+.mtag{display:block;font-size:12px;color:var(--acc);font-weight:700}
+.plc{display:flex;gap:6px;padding:14px 0;border-bottom:1px solid var(--line)}
+.plc .pb{flex:1}
+.plc .pd{font-size:14px;color:var(--mute)}
+.plc .pd b{color:var(--acc);margin-left:8px}
+.plc.done h3{color:var(--mute);text-decoration:line-through}
+details summary{cursor:pointer;color:var(--mute);margin:26px 0 6px;font-size:15px}
+</style>
+<section id="plans" hidden><div class="wrap">
+  <div class="head"><div><h2 data-e="lab|pl_h" data-one>계획</h2><p class="mute" data-e="lab|pl_p">다음에 할 약속이랑 하고 싶은 계획을 적어둬요. 날짜를 정하면 달력에도 표시돼요.</p></div><button class="btn p" data-act="addPlan">+ 계획 추가</button></div>
+  <div id="pl"></div>
+</div></section>
+
+<section id="memo" hidden><div class="wrap">
+  <div class="head"><div><h2 data-e="lab|mo_h" data-one>기억할 것</h2><p class="mute" data-e="lab|mo_p">연락하다 나온 얘기, 입기로 한 옷, 쇼핑 때 살 것처럼 까먹기 쉬운 것들.</p></div><button class="btn p" data-act="addMemo">+ 적어두기</button></div>
+  <div class="scroll chips" id="moChips"></div>
+  <div id="mo"></div>
+</div></section>
+
+<section id="bucket" hidden><div class="wrap">
+  <div class="head"><div><h2 data-e="lab|bu_h" data-one>버킷리스트</h2><p class="mute" data-e="lab|bu_p">같이 해보고 싶은 것들.</p></div></div>
+  <div class="prog"><div class="pbar"><i id="pbar"></i></div><b id="pnum"></b></div>
+  <form class="addb" id="addb"><input id="bin" placeholder="하고 싶은 것 적기" aria-label="버킷리스트 항목"><button class="btn p">추가</button></form>
+  <p class="bsub" data-e="lab|bu_t" data-one>해볼 것</p><ul class="bl" id="bl"></ul>
+  <p class="bsub" data-e="lab|bu_d" data-one>완료</p><ul class="bl" id="bd"></ul>
+</div></section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:30px 0 30px;color:var(--mute);font-size:14px}
+.fbtns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+</style>
+<footer><div class="wrap">
+  <p id="foot"></p>
+</div></footer>
+
+<style>
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.sw button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(0,0,0,.15);padding:0}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.sw label{margin:0;width:40px;height:40px;border-radius:50%;border:1px dashed #999;display:grid;place-items:center;font-size:20px;color:var(--mute);position:relative;overflow:hidden}
+.sw input{position:absolute;inset:0;opacity:0;width:100%;height:100%;padding:0;cursor:pointer}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px}
+.ov[hidden]{display:none}
+.box{background:#fff;border-radius:20px;width:100%;max-width:540px;max-height:88vh;overflow:auto;padding:24px}
+.box h3{font-size:22px;margin-bottom:4px}
+.mfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:22px;flex-wrap:wrap}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.thumbs div{position:relative}
+.thumbs img{width:76px;height:76px;object-fit:cover;border-radius:8px;display:block}
+.thumbs button{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:14px;line-height:1}
+.seg{display:flex;gap:8px}
+.seg label{margin:0;flex:1;display:flex;align-items:center;gap:8px;border:1px solid #ddd;border-radius:12px;padding:10px 12px;color:var(--ink);font-size:15px}
+.seg input{width:auto}
+.prow{display:grid;grid-template-columns:90px minmax(0,1fr) 36px;gap:6px;margin-bottom:6px}
+.lb{background:rgba(0,0,0,.92)}
+.lb img{max-width:100%;max-height:78vh;display:block;margin:0 auto;border-radius:6px}
+.lb p{color:#fff;text-align:center;margin:12px 0 0}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:22px}
+.lb .pv{left:12px}.lb .nx{right:12px}
+.lb .cl{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:20px}
+.lbin{width:100%;max-width:900px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;z-index:60;font-size:15px;max-width:calc(100% - 32px)}
+.toast[hidden]{display:none}
+</style>
+<div class="ov" id="modal" hidden><div class="box" id="mbody" role="dialog" aria-modal="true"></div></div>
+<div class="ov lb" id="lb" hidden><button class="cl" data-act="lbClose" aria-label="닫기">✕</button><button class="nav pv" data-act="lbPrev" aria-label="이전 사진">‹</button><div class="lbin"><img id="lbImg" alt=""><p id="lbCap"></p></div><button class="nav nx" data-act="lbNext" aria-label="다음 사진">›</button></div>
+<div class="toast" id="toast" hidden></div>
+<input type="file" id="quick" accept="image/*" multiple hidden>
+
+<script>
+{
+/* ===== 기본 데이터 =====
+   깃허브에 올릴 때: 같은 폴더에 data.json이 있으면 그걸 먼저 불러오고, 없으면 아래 DEFAULT_DATA를 씁니다.
+   사진은 photos 폴더에 넣고 "photos/파일이름.jpg"처럼 적어도 돼요. */
+const LOCKED={"v": 1, "salt": "9aroXxcVjjTpFHyUW7wRlQ==", "it": 600000, "iv": "XBbN1tnPHH20z4vc", "ct": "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"}; /* 추억 데이터는 비밀번호로 암호화되어 있어요 (AES-GCM, PBKDF2) */
+const KK="couple-archive-key";let CK=null;
+function b64(buf){const u=new Uint8Array(buf);let s="";for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}
+const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function deriveKey(pw,blob){const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt:ub64(blob.salt),iterations:blob.it,hash:"SHA-256"},base,{name:"AES-GCM",length:256},true,["encrypt","decrypt"])}
+async function decryptBlob(blob,key){const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(blob.iv)},key,ub64(blob.ct));return JSON.parse(new TextDecoder().decode(pt))}
+async function encryptObj(obj,key){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(JSON.stringify(obj)));return{v:1,salt:LOCKED.salt,it:LOCKED.it,iv:b64(iv),ct:b64(ct)}}
+
+const MCATS=[["sched","상대 일정"],["wear","입기로 한 것"],["buy","살 것"],["etc","기억할 것"]];
+function ytId(u){u=String(u||"").trim();const m=u.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/|v\/))([A-Za-z0-9_-]{11})/);return m?m[1]:null}
+let ME=null;try{ME=localStorage.getItem("couple-me")}catch(e){}if(ME!=="a"&&ME!=="b")ME=null;
+const meK=()=>ME||"a";
+function setMe(k){if(k!=="a"&&k!=="b")return;ME=k;try{localStorage.setItem("couple-me",k)}catch(e){}if(typeof SB!=="undefined"&&SB&&SES)SB.auth.updateUser({data:{who:k}}).catch(()=>{});if(typeof updBadge==="function")updBadge()}
+const pkey=p=>{p=String(p);return p.startsWith("data:")?"d:"+p.length+":"+p.slice(-48):p};
+const KEY="couple-archive-v5",DAY=864e5,TABS=["home","timeline","gallery","letters","gifts","plans","memo","bucket"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const pd=s=>{const[y,m,d]=String(s).split("-").map(Number);return new Date(y,(m||1)-1,d||1)};
+const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+const fmt=s=>String(s).replaceAll("-",".");
+const diff=(a,b)=>Math.round((a-b)/DAY);
+const SBC=new Map(),SBQ=new Set();
+const sbPh=p=>"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 4"><rect width="4" height="4" fill="#e6e6e6"/><!--${p}--></svg>`);
+const src=p=>{p=String(p);if(!p.startsWith("sb:"))return p;if(SBC.has(p))return SBC.get(p);SBQ.add(p);return sbPh(p)};
+
+let D,ORIGIN=normalize({}),hasDraft=false,EDIT=false;
+const PT=(()=>{try{const d=document.createElement("div");d.contentEditable="plaintext-only";return d.contentEditable==="plaintext-only"}catch(e){return false}})();
+const E=(path,ph,one)=>`data-e="${esc(path)}" data-ph="${esc(ph)}"${one?" data-one":""}`;
+const nm=k=>k==="b"?D.settings.name2:D.settings.name1;
+const other=k=>k==="b"?"a":"b";
+const dn=s=>diff(pd(s),pd(D.settings.start))+1;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2600)}
+
+/* ===== 저장: IndexedDB(사진 많이 들어감), 안 되면 localStorage ===== */
+function idb(){return new Promise((res,rej)=>{try{const r=indexedDB.open("couple-archive",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
+async function idbGet(k){const db=await idb();return new Promise((res,rej)=>{const q=db.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+async function idbSet(k,v){const db=await idb();return new Promise((res,rej)=>{const t=db.transaction("kv","readwrite");t.objectStore("kv").put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
+async function idbDel(k){const db=await idb();return new Promise(res=>{const t=db.transaction("kv","readwrite");t.objectStore("kv").delete(k);t.oncomplete=()=>res();t.onerror=()=>res()})}
+async function save(){
+  hasDraft=true;
+  const s=JSON.stringify(D);
+  if(typeof schedulePush==="function")schedulePush();
+  try{await idbSet(KEY,s);return true}catch(e){}
+  try{localStorage.setItem(KEY,s);return true}catch(e){toast("저장 공간이 꽉 찼어요. 내보내기로 백업해 주세요.");return false}
+}
+async function saveLocal(){const s=JSON.stringify(D);try{await idbSet(KEY,s)}catch(e){try{localStorage.setItem(KEY,s)}catch(_){}}}
+
+function normalize(d){
+  d=d||{};const o={settings:Object.assign({title:"슨두와거누거누와슨두",name1:"나",name2:"너",start:"2025-05-05",labels:{},colors:{}},d.settings||{})};
+  if(typeof o.settings.colors!=="object"||!o.settings.colors)o.settings.colors={};
+  if(typeof o.settings.labels!=="object"||!o.settings.labels)o.settings.labels={};delete o.settings.edit;delete o.settings.sample;
+  o.memories=(d.memories||[]).map(m=>{const dt=m.detail||{};return{id:m.id||uid(),date:m.date||ymd(today()),title:m.title||"",place:m.place||"",text:m.text||"",photos:Array.isArray(m.photos)?m.photos:[],videos:Array.isArray(m.videos)?m.videos.filter(ytId):[],by:m.by==="b"?"b":"a",fav:!!m.fav,
+    detail:{story:dt.story||"",plan:Array.isArray(dt.plan)?dt.plan.map(p=>({t:p.t||"",w:p.w||""})):[],notes:{a:(dt.notes||{}).a||"",b:(dt.notes||{}).b||""},photos:Array.isArray(dt.photos)?dt.photos:[]}}});
+  o.letters=(d.letters||[]).map(l=>({id:l.id||uid(),date:l.date||ymd(today()),from:l.from==="b"?"b":"a",text:l.text||""}));
+  o.gifts=(d.gifts||[]).map(g=>({id:g.id||uid(),date:g.date||ymd(today()),title:g.title||"",from:g.from==="b"?"b":"a",text:g.text||"",photos:Array.isArray(g.photos)?g.photos:[]}));
+  o.bucket=(d.bucket||[]).map(b=>({id:b.id||uid(),text:b.text||"",done:!!b.done}));
+  o.memos=(d.memos||[]).map(x=>({id:x.id||uid(),cat:MCATS.some(c=>c[0]===x.cat)?x.cat:"etc",date:x.date||"",text:x.text||"",by:x.by==="b"?"b":"a",done:!!x.done})).filter(x=>x.text);
+  o.plans=(d.plans||[]).map(p=>({id:p.id||uid(),date:p.date||"",time:p.time||"",title:p.title||"",place:p.place||"",memo:p.memo||"",done:!!p.done,by:p.by==="b"?"b":"a"}));
+  o.photoBy=(d.photoBy&&typeof d.photoBy==="object")?d.photoBy:{};
+  o.album=(d.album||[]).map(a=>({id:a.id||uid(),type:a.type==="video"?"video":"photo",src:a.src||"",date:a.date||ymd(today()),album:a.album||"일상",cap:a.cap||"",by:a.by==="b"?"b":a.by==="a"?"a":""})).filter(a=>a.src&&(a.type!=="video"||ytId(a.src)));
+  if(typeof o.settings.bdays!=="object"||!o.settings.bdays)o.settings.bdays={a:"01-15",b:"06-15"};
+  return o;
+}
+
+/* ===== 공통 계산 ===== */
+const sorted=()=>[...D.memories].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+const favs=()=>sorted().filter(m=>m.fav);
+function allPhotos(){
+  const out=[];
+  D.memories.forEach(m=>{[...m.photos,...m.detail.photos].forEach(p=>out.push({src:p,title:m.title,date:m.date,kind:"mem",by:D.photoBy[pkey(p)]||m.by}))});
+  D.gifts.forEach(g=>g.photos.forEach(p=>out.push({src:p,title:"선물 · "+g.title,date:g.date,kind:"gift",by:D.photoBy[pkey(p)]||""})));
+  D.album.forEach(a=>out.push({src:a.src,title:a.cap||a.album,date:a.date,kind:"album",album:a.album,video:a.type==="video",by:a.by||D.photoBy[pkey(a.src)]||""}));
+  D.memories.forEach(m=>m.videos.forEach(v=>out.push({src:v,title:m.title,date:m.date,kind:"mem",video:true,by:D.photoBy[pkey(v)]||m.by})));
+  return out.sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
+}
+function removePhoto(s){
+  delete D.photoBy[pkey(s)];
+  if(String(s).startsWith("sb:")&&typeof sbRemove==="function")sbRemove(s);
+  for(const m of D.memories){const i=m.videos.indexOf(s);if(i>=0){m.videos.splice(i,1);return true}}
+  for(const m of D.memories){for(const arr of [m.photos,m.detail.photos]){const i=arr.indexOf(s);if(i>=0){arr.splice(i,1);return true}}}
+  for(const g of D.gifts){const i=g.photos.indexOf(s);if(i>=0){g.photos.splice(i,1);return true}}
+  const i=D.album.findIndex(a=>a.src===s);if(i>=0){D.album.splice(i,1);return true}
+  return false;
+}
+const vtile=(v,title)=>{const id=ytId(v);return`<button data-act="video" data-src="${esc(v)}" data-t="${esc(title||"")}" aria-label="${esc(title||"영상")} 영상 보기" class="vbtn"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><i>▶</i>${title?`<span>${esc(title)}</span>`:""}</button>`};
+const thumb=(p,cls="")=>`<span class="ph ${cls}"><button data-act="photo" data-src="${esc(p)}" aria-label="사진 크게 보기"><img src="${esc(src(p))}" alt="" loading="lazy"></button><button class="rmx edit" data-act="rmPhoto" data-src="${esc(p)}" aria-label="사진 빼기">✕</button></span>`;
+/* 기념일: 100일 단위, 주년, 빼빼로데이 등, 생일 */
+const HOL=[["02-14","발렌타인데이"],["03-14","화이트데이"],["11-11","빼빼로데이"],["12-25","크리스마스"]];
+let _an=null,_anKey="";
+function annivMap(){
+  const key=D.settings.start+JSON.stringify(D.settings.bdays)+D.settings.name1+D.settings.name2;if(_an&&_anKey===key)return _an;
+  const s=pd(D.settings.start),out={},add=(d,n)=>{const k=ymd(d);(out[k]=out[k]||[]).push(n)},y0=s.getFullYear();
+  for(let k=100;k<=5000;k+=100){const d=new Date(s);d.setDate(d.getDate()+k-1);add(d,k+"일")}
+  for(let y=1;y<=15;y++){const d=new Date(s);d.setFullYear(y0+y);add(d,y+"주년")}
+  for(let y=y0;y<=y0+15;y++){
+    HOL.forEach(([md,n])=>{const d=pd(y+"-"+md);if(d>=s)add(d,n)});
+    const bd=D.settings.bdays||{};["a","b"].forEach(k=>{if(/^\d\d-\d\d$/.test(bd[k]||""))add(pd(y+"-"+bd[k]),nm(k)+" 생일")});
+  }
+  _an=out;_anKey=key;return out;
+}
+function milestones(){
+  const s=pd(D.settings.start),t=today(),out=[];
+  for(let k=100;k<=10000;k+=100){const d=new Date(s);d.setDate(d.getDate()+k-1);out.push({name:k+"일",d})}
+  for(let y=1;y<=30;y++){const d=new Date(s);d.setFullYear(s.getFullYear()+y);out.push({name:y+"주년",d})}
+  return out.filter(m=>m.d>=t).sort((a,b)=>a.d-b.d).slice(0,3);
+}
+
+/* ===== 홈 ===== */
+function renderHome(){
+  const st=D.settings;
+  document.title=st.title;if(document.activeElement!==$("#logo"))$("#logo").textContent=st.title;
+  $("#n1").textContent=st.name1;$("#n2").textContent=st.name2;
+  const n=dn(ymd(today()));$("#dnum").textContent=n>0?n.toLocaleString():"0";
+  $("#sinceD").textContent=fmt(st.start);
+  const done=D.bucket.filter(b=>b.done).length;
+  $("#stats").innerHTML=[["#timeline",D.memories.length,"추억"],["#plans",upcoming().length,"다가오는 약속"],["#gallery",allPhotos().filter(p=>!p.video).length,"사진"],["#letters",D.letters.length,"편지"],["#gifts",D.gifts.length,"선물"],["#bucket",done+"/"+D.bucket.length,"버킷"]].map(([h,v,l])=>`<a href="${h}"><b>${v}</b><span>${l}</span></a>`).join("");
+  $("#next").innerHTML=milestones().map(m=>{const left=diff(m.d,today());return`<div class="ms"><div><b>${m.name}</b><span>${fmt(ymd(m.d))}</span></div><em>${left===0?"오늘!":"D-"+left}</em></div>`}).join("");
+  renderCal();
+  const rec=sorted().reverse().slice(0,3),up=upcoming().slice(0,3);
+  $("#recent").innerHTML=(up.length?`<h3>다가오는 약속</h3>`+up.map(p=>`<a href="#plans"><b>${esc(p.title)}</b><span>${fmt(p.date)}${p.time?" "+esc(p.time):""} · ${dleft(p.date)}</span></a>`).join("")+"<br>":"")+(rec.length?`<h3>최근 추억</h3>`+rec.map(m=>`<a href="#timeline"><b>${esc(m.title)}</b><span>${fmt(m.date)}</span></a>`).join(""):"");
+}
+
+/* ===== 색 ===== */
+const ACCENTS=[["블랙","#111111"],["핑크","#ff4d6d"],["코랄","#ff7a59"],["버건디","#8c2f39"],["라벤더","#8b7cf6"],["하늘","#3b9eff"],["네이비","#22336b"],["민트","#1fa58f"],["올리브","#6b7f2a"],["브라운","#8b5e3c"]];
+const BGS=[["흰색","#ffffff"],["아이보리","#fffaf0"],["연핑크","#fff4f6"],["연하늘","#f3f8ff"],["연보라","#f7f4ff"],["연민트","#f1faf7"],["연회색","#f5f5f5"]];
+const hex2rgb=h=>{h=h.replace("#","");if(h.length===3)h=h.split("").map(c=>c+c).join("");const n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]};
+const mixHex=(a,b,t)=>{const x=hex2rgb(a),y=hex2rgb(b);return"#"+x.map((v,i)=>Math.round(v*(1-t)+y[i]*t).toString(16).padStart(2,"0")).join("")};
+const lum=h=>{const[r,g,b]=hex2rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+function applyTheme(){
+  const c=D.settings.colors||{},acc=/^#[0-9a-f]{6}$/i.test(c.accent||"")?c.accent:"#111111",bg=/^#[0-9a-f]{6}$/i.test(c.bg||"")?c.bg:"#ffffff",r=document.documentElement.style;
+  r.setProperty("--acc",acc);r.setProperty("--onacc",lum(acc)>.45?"#111":"#fff");r.setProperty("--bg",bg);
+  r.setProperty("--soft",mixHex(bg,acc,.08));r.setProperty("--line",mixHex(bg,"#000000",.09));r.setProperty("--card",mixHex(bg,"#ffffff",.6));
+  document.querySelector('meta[name=theme-color]')?.setAttribute("content",bg);
+}
+function themeForm(){
+  const c=D.settings.colors=D.settings.colors||{};
+  const sw=(list,key,def)=>list.map(([n,v])=>`<button type="button" style="background:${v}" data-k="${key}" data-v="${v}" aria-label="${n}" aria-pressed="${(c[key]||def).toLowerCase()===v}"></button>`).join("")+`<label aria-label="직접 고르기">+<input type="color" data-k="${key}" value="${c[key]||def}"></label>`;
+  openM(`<h3>색 바꾸기</h3><p class="mute">고르는 즉시 바뀌어요.</p>
+  <label>포인트 색 (D+, 버튼, 달력, 동그라미)</label><div class="sw">${sw(ACCENTS,"accent","#111111")}</div>
+  <label>배경 색</label><div class="sw">${sw(BGS,"bg","#ffffff")}</div>
+  <div class="mfoot"><button type="button" class="btn" id="thReset">기본(블랙 앤 화이트)</button><button class="btn p" data-act="close">완료</button></div>`);
+  const set=(k,v)=>{c[k]=v;applyTheme();mb.querySelectorAll(`.sw button[data-k=${k}]`).forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v.toLowerCase()));save()};
+  mb.querySelectorAll(".sw button").forEach(b=>b.onclick=()=>set(b.dataset.k,b.dataset.v));
+  mb.querySelectorAll(".sw input").forEach(i=>i.oninput=()=>set(i.dataset.k,i.value));
+  $("#thReset").onclick=()=>{D.settings.colors={};applyTheme();save();themeForm()};
+}
+
+/* ===== 달력 ===== */
+let calY=today().getFullYear(),calM=today().getMonth(),pendingScroll=null;
+const _unusedHeart='<svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21s-9-5.6-9-12.2A5 5 0 0 1 12 5.5a5 5 0 0 1 9 3.3C21 15.4 12 21 12 21z" fill="#111"/></svg>';
+let calSel=ymd(today());
+const dleft=k=>{const n=diff(pd(k),today());return n===0?"오늘":n>0?"D-"+n:"D+"+(-n)};
+const upcoming=()=>D.plans.filter(p=>p.date&&p.date>=ymd(today())&&!p.done).sort((a,b)=>(a.date+a.time)<(b.date+b.time)?-1:1);
+function renderCal(){
+  const first=new Date(calY,calM,1),days=new Date(calY,calM+1,0).getDate(),pre=first.getDay(),tk=ymd(today()),an=annivMap();
+  const by={},pl={};D.memories.forEach(m=>(by[m.date]=by[m.date]||[]).push(m));[...D.plans,...D.memos.filter(x=>!x.done)].forEach(p=>{if(p.date)(pl[p.date]=pl[p.date]||[]).push(p)});
+  let cells="",met=0;
+  for(let i=0;i<pre;i++)cells+="<span></span>";
+  for(let d=1;d<=days;d++){
+    const k=calY+"-"+pad(calM+1)+"-"+pad(d),ms=by[k]||[],ps=pl[k]||[],a=an[k]||[];if(ms.length)met++;
+    const label=[k,...a,...ms.map(m=>"추억 "+m.title),...ps.map(p=>"약속·메모 "+(p.title||p.text))].join(", ");
+    cells+=`<button class="cd${ms.length?" met":""}${k===tk?" today":""}${k===calSel?" sel":""}" data-act="calPick" data-id="${k}" aria-label="${esc(label)}"><span class="n">${d}</span>${a.length?`<span class="an">${esc(a[0])}</span>`:""}${ps.length?`<span class="dot"></span>`:""}</button>`;
+  }
+  $("#cal").innerHTML=`<div class="calh"><button data-act="calPrev" aria-label="이전 달">‹</button><b>${calY}년 ${calM+1}월</b><button data-act="calNext" aria-label="다음 달">›</button></div>
+  <div class="cg">${["일","월","화","수","목","금","토"].map(w=>`<span class="dw">${w}</span>`).join("")}${cells}</div>
+  <div class="calf"><span><i></i>만난 날</span><span><i class="o"></i>약속·메모</span><span><u>글씨</u>기념일</span><span>이번 달 ${met}번</span></div>`;
+  renderCalDay();
+}
+function renderCalDay(){
+  const k=calSel,d=pd(k),ms=D.memories.filter(m=>m.date===k),ps=D.plans.filter(p=>p.date===k),mo=D.memos.filter(x=>x.date===k),a=annivMap()[k]||[];
+  $("#calDay").innerHTML=`<div class="cdp"><div class="cdh"><b>${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()} ${"일월화수목금토"[d.getDay()]}요일</b>${a.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>
+  ${ms.map(m=>`<button class="cdrow" data-act="goMem" data-id="${esc(m.id)}"><span>추억</span><b>${esc(m.title)}</b><em>추억 보기 →</em></button>`).join("")}
+  ${ps.map(p=>`<button class="cdrow" data-act="goPlan" data-id="${esc(p.id)}"><span>약속</span><b>${p.time?esc(p.time)+" ":""}${esc(p.title)}</b><em>${p.done?"완료":dleft(p.date)} →</em></button>`).join("")}
+  ${mo.map(x=>`<button class="cdrow" data-act="goMemo" data-id="${esc(x.id)}"><span>${esc(mcat(x.cat))}</span><b>${esc(x.text)}</b><em>→</em></button>`).join("")}
+  ${!ms.length&&!ps.length&&!mo.length?`<p class="mute" style="font-size:14px;margin:4px 0 0">이 날은 아직 기록이 없어요.</p>`:""}
+  <div class="ops"><button class="btn s p" data-act="addPlanOn" data-id="${k}">+ 약속 잡기</button><button class="btn s" data-act="addMemOn" data-id="${k}">+ 이 날 추억 쓰기</button><button class="btn s" data-act="addMemoOn" data-id="${k}">+ 메모</button></div></div>`;
+}
+
+/* ===== 추억 ===== */
+function renderChips(dayId){
+  $("#chips").innerHTML=`<a href="#timeline" class="${dayId?"":"on"}">전체 ${D.memories.length}</a>`+favs().map(m=>`<a href="#day-${esc(m.id)}" class="${dayId===m.id?"on":""}">${fmt(m.date).slice(2)} ${esc(m.title)}</a>`).join("");
+  const on=$("#chips .on");on?.scrollIntoView({block:"nearest",inline:"center"});
+}
+function memCard(m){
+  const d=dn(m.date);
+  return`<article class="mem ${m.by}" id="m-${esc(m.id)}"><div class="when">${fmt(m.date)}${d>0?`<b>D+${d}</b>`:" "}· ${esc(nm(m.by))}</div>
+  <h3><span ${E("m|"+m.id+"|title","제목",1)}>${esc(m.title)}</span></h3>
+  ${m.place||EDIT?`<p class="place" ${E("m|"+m.id+"|place","장소",1)}>${esc(m.place)}</p>`:""}
+  ${m.photos.length?`<div class="phs">${m.photos.map(p=>thumb(p)).join("")}</div>`:""}
+  ${m.videos.length?`<div class="phs">${m.videos.map(v=>`<span class="ph vid">${vtile(v,"")}<button class="rmx edit" data-act="rmPhoto" data-src="${esc(v)}" aria-label="영상 빼기">✕</button></span>`).join("")}</div>`:""}
+  ${m.text||EDIT?`<p class="txt" ${E("m|"+m.id+"|text","내용")}>${esc(m.text)}</p>`:""}
+  ${m.fav?`<a class="morelink" href="#day-${esc(m.id)}">이 날 기록 보기 →</a>`:""}
+  <div class="ops edit">${m.fav?"":`<button class="btn s" data-act="fav" data-id="${esc(m.id)}">이 날 탭 만들기</button>`}<button class="btn s" data-act="quickPhoto" data-id="${esc(m.id)}">+ 사진</button><button class="btn s" data-act="editMem" data-id="${esc(m.id)}">날짜·사진·기록자</button><button class="btn s" data-act="delMem" data-id="${esc(m.id)}">삭제</button></div></article>`;
+}
+function renderTL(){
+  const q=$("#q").value.trim().toLowerCase();
+  const list=sorted().filter(m=>!q||(m.title+" "+m.place+" "+m.text+" "+m.detail.story).toLowerCase().includes(q));
+  $("#lgA").textContent=D.settings.name1;$("#lgB").textContent=D.settings.name2;
+  if(!list.length){$("#tl").innerHTML=`<p class="empty">${q?"찾는 추억이 없어요.":"아직 추억이 없어요."}</p>`;return}
+  const an=annivMap(),tk=ymd(today()),rows=list.map(m=>({date:m.date,m}));
+  if(!q)Object.keys(an).filter(k=>k>=D.settings.start&&k<=tk).forEach(k=>rows.push({date:k,a:an[k]}));
+  rows.sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:(x.a?-1:1));
+  let html="",yr="";
+  rows.forEach(r=>{const y=r.date.slice(0,4);if(y!==yr){if(yr)html+="</div>";html+=`<div class="year">${y}</div><div class="tl">`;yr=y}
+    html+=r.a?`<div class="anv"><span>${esc(r.a.join(" · "))}</span><small>${fmt(r.date)}</small></div>`:memCard(r.m)});
+  $("#tl").innerHTML=html+"</div>";
+}
+function renderDay(id){
+  const m=D.memories.find(x=>x.id===id);
+  if(!m||!m.fav){location.hash="#timeline";return}
+  const dt=m.detail,photos=[...m.photos,...dt.photos],d=dn(m.date);
+  $("#dayView").innerHTML=`<a class="back" href="#timeline">← 전체 추억</a>
+  ${photos.length?`<button style="border:0;padding:0;background:none;width:100%" data-act="photo" data-src="${esc(photos[0])}"><img class="cover" src="${esc(src(photos[0]))}" alt=""></button>`:`<div class="nocover edit">아직 사진이 없어요. 아래 '이 날 기록하기'에서 넣을 수 있어요.</div>`}
+  <p class="dmeta">${fmt(m.date)}${d>0?" · D+"+d:""}${m.place?" · "+esc(m.place):""}</p>
+  <h2 ${E("m|"+m.id+"|title","제목",1)}>${esc(m.title)}</h2>
+  ${m.text||EDIT?`<p class="txt" style="color:var(--mute)" ${E("m|"+m.id+"|text","짧은 요약")}>${esc(m.text)}</p>`:""}
+  <div class="ops edit" style="margin-top:16px"><button class="btn p s" data-act="editDay" data-id="${esc(m.id)}">일정·사진 편집</button><button class="btn s" data-act="fav" data-id="${esc(m.id)}">이 날 탭 지우기</button></div>
+  ${dt.plan.length?`<div class="blk"><h3>그날의 일정</h3><ul class="plan">${dt.plan.map((p,i)=>`<li><b ${E("p|"+m.id+"|"+i+"|t","시간",1)}>${esc(p.t)}</b><span ${E("p|"+m.id+"|"+i+"|w","한 일",1)}>${esc(p.w)}</span></li>`).join("")}</ul></div>`:""}
+  ${dt.story||EDIT?`<div class="blk"><h3>그날 이야기</h3><p class="story" ${E("d|"+m.id,"이 날 있었던 일을 처음부터 끝까지 적어보세요")}>${esc(dt.story)}</p></div>`:""}
+  ${m.videos.length?`<div class="blk"><h3>영상 ${m.videos.length}개</h3><div class="pgrid">${m.videos.map(v=>`<span class="ph tile">${vtile(v,"")}<button class="rmx edit" data-act="rmPhoto" data-src="${esc(v)}" aria-label="영상 빼기">✕</button></span>`).join("")}</div></div>`:""}
+  ${photos.length?`<div class="blk"><h3>사진 ${photos.length}장</h3><div class="pgrid">${photos.map(p=>thumb(p,"tile")).join("")}</div></div>`:""}
+  ${(dt.notes.a||dt.notes.b||EDIT)?`<div class="blk"><h3>서로 한마디</h3><div class="notes">${["a","b"].filter(k=>dt.notes[k]||EDIT).map(k=>`<div class="note"><small>${esc(nm(k))}의 한마디</small><p ${E("n|"+m.id+"|"+k,"한마디")}>${esc(dt.notes[k])}</p></div>`).join("")}</div></div>`:""}
+  ${!EDIT&&!dt.plan.length&&!dt.story&&!dt.notes.a&&!dt.notes.b?`<p class="empty">아직 이 날의 자세한 기록이 없어요. 위쪽 '수정'을 켜고 적어보세요.</p>`:""}`;
+}
+function showTimeline(dayId){
+  renderChips(dayId);
+  $("#tlAll").hidden=!!dayId;$("#dayView").hidden=!dayId;
+  if(dayId)renderDay(dayId);else renderTL();
+  applyEdit();
+}
+
+/* ===== 사진/편지/선물/버킷 ===== */
+let galF="all";
+function renderGallery(){
+  const all=allPhotos(),albums=[...new Set(D.album.map(a=>a.album))];
+  const cnt=f=>all.filter(f).length;
+  const opts=[["all","전체",()=>true],["mem","추억",p=>p.kind==="mem"],["gift","선물",p=>p.kind==="gift"],["video","영상",p=>p.video],["by:a",D.settings.name1+"가 올린 것",p=>p.by==="a"],["by:b",D.settings.name2+"가 올린 것",p=>p.by==="b"],...albums.map(n=>["a:"+n,n,p=>p.kind==="album"&&p.album===n])];
+  if(!opts.some(o=>o[0]===galF))galF="all";
+  $("#galChips").innerHTML=opts.map(([k,l,f])=>`<a href="#gallery" data-act="galF" data-id="${esc(k)}" class="${galF===k?"on":""}">${esc(l)} ${cnt(f)}</a>`).join("");
+  const ps=all.filter(opts.find(o=>o[0]===galF)[2]);
+  if(!ps.length){$("#grid").innerHTML=`<p class="empty">${galF==="all"?"'+ 사진 올리기'나 '+ 영상 올리기'로 시작해보세요.":"이 분류에는 아직 아무것도 없어요."}</p>`;return}
+  const groups={};ps.forEach(p=>(groups[p.date.slice(0,7)]=groups[p.date.slice(0,7)]||[]).push(p));
+  $("#grid").innerHTML=Object.keys(groups).sort().reverse().map(k=>`<h3 class="mon">${k.slice(0,4)}년 ${+k.slice(5)}월<small>${groups[k].length}개</small></h3><div class="grid">${groups[k].map(p=>p.video?`<div class="tile">${p.by?`<b class="whob">${esc(nm(p.by))}</b>`:""}${vtile(p.src,p.title)}<button class="rmx edit" data-act="rmPhoto" data-src="${esc(p.src)}" aria-label="영상 빼기">✕</button></div>`:`<div class="tile">${p.by?`<b class="whob">${esc(nm(p.by))}</b>`:""}<button data-act="photo" data-src="${esc(p.src)}" aria-label="${esc(p.title)} 사진"><img src="${esc(src(p.src))}" alt="" loading="lazy"><span>${esc(p.title)}</span></button><button class="rmx edit" data-act="rmPhoto" data-src="${esc(p.src)}" aria-label="사진 지우기">✕</button></div>`).join("")}</div>`).join("");
+}
+const mcat=k=>(MCATS.find(c=>c[0]===k)||MCATS[3])[1];
+let moF="all";
+function memoRow(x){
+  return`<li class="${x.done?"done":""}" id="mo-${esc(x.id)}"><button class="chk" data-act="toggleMemo" data-id="${esc(x.id)}" aria-label="${x.done?"체크 해제":"체크"}"><i></i></button><span class="t"><small class="mtag">${esc(mcat(x.cat))}${x.date?" · "+fmt(x.date).slice(2):""} · ${esc(nm(x.by))}</small><span ${E("mo|"+x.id,"내용")}>${esc(x.text)}</span></span><button class="x edit" data-act="editMemo" data-id="${esc(x.id)}" aria-label="수정">✎</button><button class="x edit" data-act="delMemo" data-id="${esc(x.id)}" aria-label="삭제">✕</button></li>`;
+}
+function renderMemos(){
+  const cnt=k=>D.memos.filter(x=>!x.done&&(k==="all"||x.cat===k)).length;
+  $("#moChips").innerHTML=[["all","전체"],...MCATS].map(([k,l])=>`<a href="#memo" data-act="moF" data-id="${k}" class="${moF===k?"on":""}">${l} ${cnt(k)}</a>`).join("");
+  const list=D.memos.filter(x=>moF==="all"||x.cat===moF).sort((a,b)=>(a.date||"9999")<(b.date||"9999")?-1:(a.date||"9999")>(b.date||"9999")?1:0);
+  const todo=list.filter(x=>!x.done),done=list.filter(x=>x.done);
+  $("#mo").innerHTML=(todo.length?`<ul class="bl">${todo.map(memoRow).join("")}</ul>`:`<p class="empty">아직 적어둔 게 없어요.</p>`)+(done.length?`<details><summary>체크한 것 ${done.length}</summary><ul class="bl">${done.map(memoRow).join("")}</ul></details>`:"");
+}
+function memoForm(x,date){
+  const isNew=!x;x=x?JSON.parse(JSON.stringify(x)):{id:uid(),cat:moF!=="all"?moF:"sched",date:date||"",text:"",by:meK(),done:false};
+  openM(`<h3>${isNew?"적어두기":"메모 수정"}</h3><form id="mof">
+  <label>종류</label><div class="seg" style="flex-wrap:wrap">${MCATS.map(([k,l])=>`<label style="flex:1 1 40%"><input type="radio" name="mcat" value="${k}" ${x.cat===k?"checked":""}>${l}</label>`).join("")}</div>
+  <label for="mo_text">내용</label><textarea id="mo_text" required style="min-height:90px" placeholder="예: 토요일에 친구 만나러 간대 / 다음 데이트 때 검정 니트 / 후드집업 사기">${esc(x.text)}</textarea>
+  <label for="mo_date">관련 날짜 (선택, 넣으면 달력에도 보여요)</label><input id="mo_date" type="date" value="${esc(x.date)}">
+  <label>누가 적나요?</label>${who("mby",x.by)}${foot}</form>`);
+  $("#mof").onsubmit=e=>{e.preventDefault();x.text=$("#mo_text").value.trim();if(!x.text)return;
+    x.cat=radio("mcat");x.date=$("#mo_date").value;x.by=radio("mby");
+    const i=D.memos.findIndex(y=>y.id===x.id);if(i<0)D.memos.push(x);else D.memos[i]=x;save();closeM();renderAll();toast("적어뒀어요")};
+}
+function planCard(p){
+  return`<article class="plc${p.done?" done":""}" id="p-${esc(p.id)}"><button class="chk" data-act="togglePlan" data-id="${esc(p.id)}" aria-label="${p.done?"완료 취소":"완료"}"><i></i></button><div class="pb">
+  <div class="pd">${esc(nm(p.by))} · ${p.date?fmt(p.date)+" "+"일월화수목금토"[pd(p.date).getDay()]:"날짜 미정"}${p.time?" · "+esc(p.time):""}${p.date&&!p.done?`<b>${dleft(p.date)}</b>`:""}</div>
+  <h3 ${E("pl|"+p.id+"|title","계획",1)}>${esc(p.title)}</h3>
+  ${p.place||EDIT?`<p class="place" ${E("pl|"+p.id+"|place","장소",1)}>${esc(p.place)}</p>`:""}
+  ${p.memo||EDIT?`<p class="txt" ${E("pl|"+p.id+"|memo","메모")}>${esc(p.memo)}</p>`:""}
+  <div class="ops edit"><button class="btn s" data-act="editPlan" data-id="${esc(p.id)}">날짜·시간</button><button class="btn s" data-act="delPlan" data-id="${esc(p.id)}">삭제</button></div></div></article>`;
+}
+function renderPlans(){
+  const t=ymd(today()),up=upcoming(),nd=D.plans.filter(p=>!p.date&&!p.done),past=D.plans.filter(p=>p.done||(p.date&&p.date<t)).sort((a,b)=>a.date<b.date?1:-1);
+  const sec=(h,l,e)=>`<p class="bsub">${h}</p>${l.length?l.map(planCard).join(""):`<p class="mute" style="font-size:14px;padding:8px 0">${e}</p>`}`;
+  $("#pl").innerHTML=sec("다가오는 약속",up,"아직 없어요. 홈 달력에서 날짜를 눌러 약속을 잡을 수도 있어요.")+sec("날짜 미정",nd,"언젠가 하고 싶은 계획을 적어보세요.")+(past.length?`<details><summary>지난 계획 · 완료 ${past.length}</summary>${past.map(planCard).join("")}</details>`:"");
+}
+function renderLetters(){
+  const ls=[...D.letters].sort((a,b)=>a.date<b.date?1:-1);
+  $("#lt").innerHTML=ls.length?ls.map(l=>`<button class="letter" data-act="openLetter" data-id="${esc(l.id)}"><span class="to">${fmt(l.date)} · ${esc(nm(other(l.from)))}에게</span><span class="body">${esc(l.text)}</span><span class="from">from. ${esc(nm(l.from))}</span></button>`).join(""):`<p class="empty">아직 편지가 없어요.</p>`;
+}
+function renderGifts(){
+  const gs=[...D.gifts].sort((a,b)=>a.date<b.date?1:-1);
+  $("#gf").innerHTML=gs.length?gs.map(g=>`<button class="gift" data-act="openGift" data-id="${esc(g.id)}"><div class="im">${g.photos.length?`<img src="${esc(src(g.photos[0]))}" alt="" loading="lazy">`:"사진 없음"}</div><b>${esc(g.title)}</b><small>${fmt(g.date)} · ${esc(nm(g.from))} → ${esc(nm(other(g.from)))}</small></button>`).join(""):`<p class="empty" style="grid-column:1/-1">받은 선물 사진을 올려보세요.</p>`;
+}
+function renderBucket(){
+  const done=D.bucket.filter(b=>b.done),todo=D.bucket.filter(b=>!b.done),tot=D.bucket.length;
+  $("#pbar").style.width=(tot?done.length/tot*100:0)+"%";$("#pnum").textContent=done.length+" / "+tot;
+  const li=b=>`<li class="${b.done?"done":""}"><button class="chk" data-act="toggleB" data-id="${esc(b.id)}" aria-label="${b.done?"완료 취소":"완료"}"><i></i></button><span class="t" ${E("b|"+b.id,"할 것",1)}>${esc(b.text)}</span><button class="x edit" data-act="delB" data-id="${esc(b.id)}" aria-label="삭제">✕</button></li>`;
+  $("#bl").innerHTML=todo.map(li).join("")||`<li class="empty" style="display:block">다 했어요!</li>`;
+  $("#bd").innerHTML=done.map(li).join("")||`<li class="empty" style="display:block">아직 없어요.</li>`;
+}
+function renderAll(){
+  applyTheme();document.body.classList.toggle("noedit",!EDIT);document.body.classList.toggle("editing",EDIT);
+  $("#modeBtn").setAttribute("aria-pressed",EDIT);$("#editbar").hidden=!EDIT;
+  renderHome();renderGallery();renderLetters();renderGifts();renderPlans();renderMemos();renderBucket();
+  const h=location.hash.slice(1);showTimeline(h.startsWith("day-")?h.slice(4):null);
+  applyLabels();applyEdit();
+  $("#foot").textContent=D.settings.name1+" ♥ "+D.settings.name2+" · since "+fmt(D.settings.start);
+}
+
+/* ===== 탭 이동 ===== */
+function route(){
+  let h=location.hash.slice(1)||"home",view=h.startsWith("day-")?"timeline":h;
+  if(!TABS.includes(view))view="home";
+  document.querySelectorAll("main > section").forEach(s=>s.hidden=s.id!==view);
+  document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===view));
+  if(view==="timeline")showTimeline(h.startsWith("day-")?h.slice(4):null);
+  window.scrollTo(0,0);
+  if(pendingScroll){const el=document.getElementById(pendingScroll);pendingScroll=null;el?.scrollIntoView({block:"center"})}
+}
+addEventListener("hashchange",route);
+
+/* ===== 창 ===== */
+const modal=$("#modal"),mb=$("#mbody");
+function openM(html){mb.innerHTML=html;modal.hidden=false;document.body.style.overflow="hidden";applyEdit()}
+function closeM(){modal.hidden=true;document.body.style.overflow="";if(typeof applyRemote==="function")setTimeout(applyRemote,0)}
+modal.addEventListener("click",e=>{if(e.target===modal)closeM()});
+function ask(msg,yes,label="삭제"){openM(`<h3>${esc(msg)}</h3><p class="mute">되돌릴 수 없어요.</p><div class="mfoot"><button class="btn" data-act="close">취소</button><button class="btn p" id="yes">${label}</button></div>`);$("#yes").onclick=()=>{yes();closeM()}}
+const who=(name,val)=>`<div class="seg"><label><input type="radio" name="${name}" value="a" ${val!=="b"?"checked":""}>${esc(D.settings.name1)}</label><label><input type="radio" name="${name}" value="b" ${val==="b"?"checked":""}>${esc(D.settings.name2)}</label></div>`;
+const radio=n=>mb.querySelector(`[name=${n}]:checked`).value;
+
+/* 사진 줄이기: 긴 변 1280px JPEG */
+const shrink=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.8))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(f)});
+async function readFiles(files){const out=[];for(const f of files){try{out.push(await shrink(f))}catch(e){toast("불러오지 못한 사진이 있어요.")}}return out}
+function photoField(arr,id){
+  const draw=()=>$("#"+id+"T").innerHTML=arr.map((p,i)=>`<div><img src="${esc(src(p))}" alt=""><button type="button" data-i="${i}" aria-label="사진 빼기">✕</button></div>`).join("");
+  draw();
+  $("#"+id+"T").onclick=e=>{const b=e.target.closest("[data-i]");if(b){arr.splice(+b.dataset.i,1);draw()}};
+  $("#"+id).onchange=async e=>{const nw=await readFiles(e.target.files);nw.forEach(p=>D.photoBy[pkey(p)]=meK());arr.push(...nw);e.target.value="";draw()};
+}
+const photoInput=(id,label)=>`<label for="${id}">${label}</label><input id="${id}" type="file" accept="image/*" multiple><div class="thumbs" id="${id}T"></div>`;
+const foot=`<div class="mfoot"><button type="button" class="btn" data-act="close">취소</button><button class="btn p">저장</button></div>`;
+
+function memForm(m,date){
+  const isNew=!m;m=m?clone(m):normalize({memories:[{date:date||ymd(today()),by:meK()}]}).memories[0];
+  openM(`<h3>${isNew?"추억 추가":"추억 수정"}</h3><form id="mf">
+  <label>누가 기록하나요?</label>${who("by",m.by)}
+  <label for="f_date">날짜</label><input id="f_date" type="date" required value="${esc(m.date)}">
+  <label for="f_title">제목</label><input id="f_title" required maxlength="60" value="${esc(m.title)}" placeholder="예: 첫 여행">
+  <label for="f_place">장소</label><input id="f_place" maxlength="60" value="${esc(m.place)}">
+  <label for="f_text">기억하고 싶은 것</label><textarea id="f_text">${esc(m.text)}</textarea>
+  <label for="f_vid">유튜브 영상 링크 (한 줄에 하나씩)</label><textarea id="f_vid" style="min-height:60px" placeholder="https://youtu.be/...">${esc(m.videos.join("\n"))}</textarea>
+  ${photoInput("f_ph","사진 (여러 장 가능)")}${foot}</form>`);
+  photoField(m.photos,"f_ph");
+  $("#mf").onsubmit=e=>{e.preventDefault();
+    const vl=$("#f_vid").value.split(/\s+/).filter(Boolean),bad=vl.filter(v=>!ytId(v));if(bad.length){toast("유튜브 링크가 아닌 게 있어요: "+bad[0].slice(0,30));return}vl.forEach(v=>{if(!m.videos.includes(v))D.photoBy[pkey(v)]=meK()});m.videos=vl;
+    Object.assign(m,{by:radio("by"),date:$("#f_date").value,title:$("#f_title").value.trim(),place:$("#f_place").value.trim(),text:$("#f_text").value.trim()});
+    if(!m.title||!m.date)return;
+    const i=D.memories.findIndex(x=>x.id===m.id);if(i<0)D.memories.push(m);else D.memories[i]=m;
+    save();closeM();renderAll();toast("저장했어요")};
+}
+function dayForm(id){
+  const m=D.memories.find(x=>x.id===id);if(!m)return;
+  const dt=clone(m.detail);if(!dt.plan.length)dt.plan.push({t:"",w:""});
+  openM(`<h3>${esc(m.title)}</h3><p class="mute">${fmt(m.date)} 이 날을 자세히 남겨요.</p><form id="df">
+  <label>그날의 일정</label><div id="plan"></div><button type="button" class="btn s" id="addP">+ 일정 줄 추가</button>
+  <label for="d_story">그날 이야기</label><textarea id="d_story" style="min-height:200px" placeholder="처음부터 끝까지 천천히">${esc(dt.story)}</textarea>
+  <label for="d_na">${esc(D.settings.name1)}의 한마디</label><textarea id="d_na" style="min-height:70px">${esc(dt.notes.a)}</textarea>
+  <label for="d_nb">${esc(D.settings.name2)}의 한마디</label><textarea id="d_nb" style="min-height:70px">${esc(dt.notes.b)}</textarea>
+  ${photoInput("d_ph","이 날 사진 더 넣기")}${foot}</form>`);
+  const drawP=()=>$("#plan").innerHTML=dt.plan.map((p,i)=>`<div class="prow"><input data-k="t" data-i="${i}" value="${esc(p.t)}" placeholder="오후 3시" aria-label="시간"><input data-k="w" data-i="${i}" value="${esc(p.w)}" placeholder="한 일" aria-label="한 일"><button type="button" class="x" data-rm="${i}" aria-label="줄 삭제">✕</button></div>`).join("");
+  drawP();
+  $("#plan").oninput=e=>{const t=e.target;if(t.dataset.k)dt.plan[+t.dataset.i][t.dataset.k]=t.value};
+  $("#plan").onclick=e=>{const b=e.target.closest("[data-rm]");if(b){dt.plan.splice(+b.dataset.rm,1);drawP()}};
+  $("#addP").onclick=()=>{dt.plan.push({t:"",w:""});drawP()};
+  photoField(dt.photos,"d_ph");
+  $("#df").onsubmit=e=>{e.preventDefault();
+    dt.plan=dt.plan.filter(p=>p.t.trim()||p.w.trim());dt.story=$("#d_story").value.trim();dt.notes={a:$("#d_na").value.trim(),b:$("#d_nb").value.trim()};
+    m.detail=dt;save();closeM();renderAll();toast("이 날을 기록했어요")};
+}
+function letterForm(){
+  openM(`<h3>편지 쓰기</h3><form id="lf"><label>누가 쓰나요?</label>${who("from",meK())}
+  <label for="l_date">날짜</label><input id="l_date" type="date" required value="${ymd(today())}">
+  <label for="l_text">내용</label><textarea id="l_text" required style="min-height:180px"></textarea>${foot}</form>`);
+  $("#lf").onsubmit=e=>{e.preventDefault();const text=$("#l_text").value.trim();if(!text)return;
+    D.letters.push({id:uid(),date:$("#l_date").value,from:radio("from"),text});save();closeM();renderAll();toast("편지를 넣어뒀어요")};
+}
+function planForm(p,date){
+  const isNew=!p;p=p?clone(p):{id:uid(),date:date||"",time:"",title:"",place:"",memo:"",done:false,by:meK()};
+  openM(`<h3>${isNew?"계획 추가":"계획 수정"}</h3><form id="pf">
+  <label for="p_title">뭐 할까요?</label><input id="p_title" required maxlength="60" value="${esc(p.title)}" placeholder="예: 같이 영화 보기">
+  <label for="p_date">날짜 (비워두면 '날짜 미정')</label><input id="p_date" type="date" value="${esc(p.date)}">
+  <label for="p_time">시간</label><input id="p_time" maxlength="20" value="${esc(p.time)}" placeholder="예: 오후 3시">
+  <label for="p_place">장소</label><input id="p_place" maxlength="60" value="${esc(p.place)}">
+  <label for="p_memo">메모</label><textarea id="p_memo" style="min-height:80px">${esc(p.memo)}</textarea>${foot}</form>`);
+  $("#pf").onsubmit=e=>{e.preventDefault();
+    Object.assign(p,{title:$("#p_title").value.trim(),date:$("#p_date").value,time:$("#p_time").value.trim(),place:$("#p_place").value.trim(),memo:$("#p_memo").value.trim()});if(!p.title)return;
+    const i=D.plans.findIndex(x=>x.id===p.id);if(i<0)D.plans.push(p);else D.plans[i]=p;
+    if(p.date){calSel=p.date;const d=pd(p.date);calY=d.getFullYear();calM=d.getMonth()}
+    save();closeM();renderAll();toast(p.date?"약속을 잡았어요":"계획을 적어뒀어요")};
+}
+function videoForm(){
+  const names=[...new Set(D.album.map(a=>a.album))];
+  openM(`<h3>영상 올리기</h3><p class="mute">영상은 유튜브에 '일부 공개'로 올리고, 그 링크를 붙여넣어 주세요. 링크를 아는 사람만 볼 수 있어요.</p><form id="vf">
+  <label for="v_url">유튜브 링크</label><input id="v_url" required inputmode="url" placeholder="https://youtu.be/...">
+  <label for="v_cap">제목</label><input id="v_cap" maxlength="60" placeholder="예: 여행 브이로그">
+  <label for="v_alb">앨범</label><input id="v_alb" list="valbl" maxlength="20" value="${esc(galF.startsWith("a:")?galF.slice(2):(names[0]||"일상"))}"><datalist id="valbl">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
+  <label for="v_date">날짜</label><input id="v_date" type="date" value="${ymd(today())}">${foot}</form>`);
+  $("#vf").onsubmit=e=>{e.preventDefault();const u=$("#v_url").value.trim();if(!ytId(u)){toast("유튜브 링크를 넣어주세요 (youtu.be/… 또는 youtube.com/…)");return}
+    D.album.push({id:uid(),by:meK(),type:"video",src:u,date:$("#v_date").value||ymd(today()),album:$("#v_alb").value.trim()||"일상",cap:$("#v_cap").value.trim()});galF="video";save();closeM();renderAll();toast("영상을 올렸어요")};
+}
+function videoView(u,t){
+  const id=ytId(u);if(!id)return;
+  openM(`<h3>${esc(t||"영상")}</h3><iframe class="vframe" src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(t||"영상")}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><p class="mute" style="font-size:14px;margin-top:10px">화면이 안 나오면 아래 버튼으로 유튜브에서 보세요.</p><div class="mfoot"><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">유튜브에서 보기</a><button class="btn p" data-act="close">닫기</button></div>`);
+}
+function albumForm(){
+  const arr=[],names=[...new Set(D.album.map(a=>a.album))];
+  openM(`<h3>사진 올리기</h3><p class="mute">만난 날이 아니어도 괜찮아요.</p><form id="af">${photoInput("a_ph","사진 (여러 장 가능)")}
+  <label for="a_alb">앨범 (새 이름을 쓰면 새 앨범이 생겨요)</label><input id="a_alb" list="albl" maxlength="20" value="${esc(galF.startsWith("a:")?galF.slice(2):(names[0]||"일상"))}"><datalist id="albl">${names.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
+  <label for="a_date">날짜</label><input id="a_date" type="date" value="${ymd(today())}">
+  <label for="a_cap">설명 (선택)</label><input id="a_cap" maxlength="60">${foot}</form>`);
+  photoField(arr,"a_ph");
+  $("#af").onsubmit=e=>{e.preventDefault();if(!arr.length){toast("사진을 골라주세요");return}
+    const al=$("#a_alb").value.trim()||"일상",dt=$("#a_date").value||ymd(today()),cap=$("#a_cap").value.trim();
+    arr.forEach(s=>D.album.push({id:uid(),src:s,date:dt,album:al,cap,by:meK()}));galF="a:"+al;save();closeM();renderAll();toast("사진 "+arr.length+"장을 올렸어요")};
+}
+function giftForm(g){
+  const isNew=!g;g=g?clone(g):{id:uid(),date:ymd(today()),title:"",from:other(meK()),text:"",photos:[]};
+  openM(`<h3>${isNew?"선물 올리기":"선물 수정"}</h3><form id="gfm"><label>누가 준 선물?</label>${who("gfrom",g.from)}
+  <label for="g_title">선물 이름</label><input id="g_title" required maxlength="60" value="${esc(g.title)}" placeholder="예: 카드지갑">
+  <label for="g_date">받은 날</label><input id="g_date" type="date" required value="${esc(g.date)}">
+  <label for="g_text">메모</label><textarea id="g_text" style="min-height:80px">${esc(g.text)}</textarea>
+  ${photoInput("g_ph","선물 사진")}${foot}</form>`);
+  photoField(g.photos,"g_ph");
+  $("#gfm").onsubmit=e=>{e.preventDefault();
+    Object.assign(g,{from:radio("gfrom"),title:$("#g_title").value.trim(),date:$("#g_date").value,text:$("#g_text").value.trim()});if(!g.title)return;
+    const i=D.gifts.findIndex(x=>x.id===g.id);if(i<0)D.gifts.push(g);else D.gifts[i]=g;save();closeM();renderAll();toast("선물을 올렸어요")};
+}
+function settingsForm(){setTimeout(()=>{renderSyncBox();const sg=$("#meSeg");if(sg)sg.onchange=e=>{setMe(e.target.value);toast(nm(ME)+"(으)로 바꿨어요")}},0);
+  openM(`<h3>설정</h3><p class="mute">글자를 고치려면 위쪽 '수정' 버튼을 켜세요.</p>
+  <label>꾸미기</label><button class="btn s" data-act="theme">색 바꾸기 (컬러 팔레트)</button>
+  <label>데이터 관리</label>${hasDraft?`<p class="mute" style="font-size:14px">지금 이 브라우저에 저장된 수정본을 보고 있어요. 다른 기기에서도 보이게 하려면 내보내기로 data.json을 만들어 깃허브에 올리세요.</p>`:""}
+  <div class="mfoot" style="justify-content:flex-start;margin-top:10px"><button class="btn s" data-act="export">내보내기 (data.json)</button><button class="btn s" data-act="import">가져오기</button><button class="btn s" data-act="reset">원본으로 되돌리기</button></div>
+  <label>나는 누구?</label><div class="seg" id="meSeg"><label><input type="radio" name="me" value="a" ${ME==="a"?"checked":""}>${esc(D.settings.name1)}</label><label><input type="radio" name="me" value="b" ${ME==="b"?"checked":""}>${esc(D.settings.name2)}</label></div>
+  <p class="mute" style="font-size:13px;margin-top:6px">여기서 고른 사람 이름으로 추억·사진·메모가 올라가요.</p>
+  <label>함께 쓰기 (실시간 동기화)</label><div id="syncBox"></div>
+  <label>잠금</label><button class="btn s" data-act="lockNow">이 기기에서 잠그기 (다음에 비밀번호 다시 묻기)</button>
+  <div class="mfoot"><button class="btn p" data-act="close">닫기</button></div>`);
+}
+
+/* ===== 수정 모드: 점선 글자를 바로 고침 ===== */
+function applyLabels(){const L=D.settings.labels||{};document.querySelectorAll('[data-e^="lab|"]').forEach(el=>{const k=el.dataset.e.slice(4);if(el.dataset.def==null)el.dataset.def=el.textContent;if(document.activeElement!==el)el.textContent=L[k]!=null&&L[k]!==""?L[k]:el.dataset.def})}
+function applyEdit(){document.querySelectorAll("[data-e]").forEach(el=>{if(EDIT){el.setAttribute("contenteditable",PT?"plaintext-only":"true");el.spellcheck=false}else el.removeAttribute("contenteditable")})}
+function setPath(path,v){
+  const [k,id,f,g]=path.split("|"),M=()=>D.memories.find(x=>x.id===id);
+  if(k==="s"){if(!v)return false;D.settings[id]=v;document.title=v}
+  else if(k==="lab"){D.settings.labels[id]=v}
+  else if(k==="m"){const m=M();if(!m||(f==="title"&&!v))return false;m[f]=v}
+  else if(k==="d"){const m=M();if(!m)return false;m.detail.story=v}
+  else if(k==="n"){const m=M();if(!m)return false;m.detail.notes[f]=v}
+  else if(k==="p"){const m=M(),p=m&&m.detail.plan[+f];if(!p)return false;p[g]=v}
+  else if(k==="l"){const l=D.letters.find(x=>x.id===id);if(!l||!v)return false;l.text=v}
+  else if(k==="g"){const x=D.gifts.find(y=>y.id===id);if(!x||(f==="title"&&!v))return false;x[f]=v}
+  else if(k==="mo"){const x=D.memos.find(y=>y.id===id);if(!x||!v)return false;x.text=v}
+  else if(k==="pl"){const p=D.plans.find(x=>x.id===id);if(!p||(f==="title"&&!v))return false;p[f]=v}
+  else if(k==="b"){const b=D.bucket.find(x=>x.id===id);if(!b||!v)return false;b.text=v}
+  return true;
+}
+document.addEventListener("focusin",e=>{const el=e.target.closest&&e.target.closest("[data-e]");if(el&&EDIT)el.dataset.orig=el.innerText});
+document.addEventListener("focusout",e=>{
+  const el=e.target.closest&&e.target.closest("[data-e]");if(!el||!EDIT)return;
+  let v=el.innerText.replace(/\u00a0/g," ");v=el.hasAttribute("data-one")?v.replace(/\s*\n\s*/g," ").trim():v.replace(/\n{3,}/g,"\n\n").trim();
+  if(v===(el.dataset.orig||"").trim())return;
+  if(setPath(el.dataset.e,v)){el.textContent=v;save();toast("고쳤어요");renderHome();renderGallery();renderLetters();renderGifts();renderPlans();renderMemos();renderChips(location.hash.startsWith("#day-")?location.hash.slice(5):null);applyEdit()}
+  else{el.textContent=el.dataset.orig||"";toast("비워둘 수 없는 칸이에요")}
+});
+document.addEventListener("keydown",e=>{const el=e.target.closest&&e.target.closest("[data-one]");if(el&&EDIT&&e.key==="Enter"){e.preventDefault();el.blur()}});
+document.addEventListener("click",e=>{if(EDIT&&e.target.closest("[data-e]"))e.preventDefault()},true);
+
+/* ===== 사진 크게 보기 ===== */
+let lbList=[],lbI=0;
+function lbShow(){const p=lbList[lbI];$("#lbImg").src=src(p.src);$("#lbCap").textContent=fmt(p.date)+" · "+p.title+(p.by?" · "+nm(p.by)+"가 올림":"")+"  ("+(lbI+1)+"/"+lbList.length+")"}
+function lbOpen(s){lbList=allPhotos().filter(p=>!p.video);if(!lbList.length)return;lbI=Math.max(0,lbList.findIndex(p=>p.src===s));$("#lb").hidden=false;document.body.style.overflow="hidden";lbShow()}
+function lbClose(){$("#lb").hidden=true;document.body.style.overflow=""}
+$("#lb").addEventListener("click",e=>{if(e.target.id==="lb")lbClose()});
+
+/* 추억 카드에서 바로 사진 추가 */
+let quickId=null;
+$("#quick").onchange=async e=>{const m=D.memories.find(x=>x.id===quickId);const ps=await readFiles(e.target.files);e.target.value="";if(!m||!ps.length)return;ps.forEach(p=>D.photoBy[pkey(p)]=meK());m.photos.push(...ps);save();renderAll();toast("사진 "+ps.length+"장을 넣었어요")};
+
+function download(name,text){try{const u=URL.createObjectURL(new Blob([text],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}catch(e){toast("여기서는 파일 저장이 막혀 있어요. 복사를 써주세요.")}}
+
+/* ===== 버튼 동작 ===== */
+const acts={
+  close:closeM,settings:settingsForm,
+  syncPanel:settingsForm,syncNow:()=>{lastSeen="";pull(true);schedulePush(0);toast("동기화했어요")},
+  syncOut:async()=>{try{await SB.auth.signOut()}catch(e){}SES=null;stopRealtime();badge("내 폰만");renderSyncBox()},
+  lockNow:()=>{try{localStorage.removeItem(KK)}catch(e){}location.reload()},theme:themeForm,
+  addMemo:()=>memoForm(),editMemo:id=>memoForm(D.memos.find(x=>x.id===id)),addMemoOn:k=>memoForm(null,k),
+  delMemo:id=>{D.memos=D.memos.filter(x=>x.id!==id);save();renderAll()},
+  toggleMemo:id=>{const x=D.memos.find(y=>y.id===id);if(x){x.done=!x.done;save();renderAll()}},
+  moF:k=>{moF=k;renderMemos();applyEdit()},
+  goMemo:id=>{const x=D.memos.find(y=>y.id===id);if(!x)return;moF="all";pendingScroll="mo-"+id;location.hash="#memo"},
+  addAlbum:albumForm,addVideo:videoForm,video:(id,b)=>videoView(b.dataset.src,b.dataset.t),addPlan:()=>planForm(),editPlan:id=>planForm(D.plans.find(p=>p.id===id)),
+  addPlanOn:k=>planForm(null,k),addMemOn:k=>memForm(null,k),
+  delPlan:id=>ask("이 계획을 지울까요?",()=>{D.plans=D.plans.filter(p=>p.id!==id);save();renderAll()}),
+  togglePlan:id=>{const p=D.plans.find(x=>x.id===id);if(p){p.done=!p.done;save();renderAll()}},
+  calPick:k=>{calSel=k;renderCal()},
+  goMem:id=>{const m=D.memories.find(x=>x.id===id);if(!m)return;if(m.fav)location.hash="#day-"+id;else{pendingScroll="m-"+id;location.hash="#timeline"}},
+  goPlan:id=>{pendingScroll="p-"+id;location.hash="#plans"},
+  galF:k=>{galF=k;renderGallery();applyEdit()},
+  rmPhoto:(id,b)=>{const s=b.dataset.src;ask("이 사진을 뺄까요?",()=>{if(removePhoto(s)){save();renderAll();toast("사진을 뺐어요")}},"빼기")},
+  calPrev:()=>{calM--;if(calM<0){calM=11;calY--}renderCal()},
+  calNext:()=>{calM++;if(calM>11){calM=0;calY++}renderCal()},
+  mode:()=>{EDIT=!EDIT;if(document.activeElement)document.activeElement.blur();renderAll();toast(EDIT?"수정 모드: 점선 글자를 눌러 고치세요":"수정 모드를 껐어요")},addMem:()=>memForm(),addLetter:letterForm,addGift:()=>giftForm(),
+  editMem:id=>memForm(D.memories.find(m=>m.id===id)),editDay:dayForm,
+  delMem:id=>ask("이 추억을 지울까요?",()=>{D.memories=D.memories.filter(m=>m.id!==id);save();renderAll()}),
+  fav:id=>{const m=D.memories.find(x=>x.id===id);if(!m)return;m.fav=!m.fav;save();
+    if(!m.fav&&location.hash==="#day-"+id){location.hash="#timeline"}renderAll();toast(m.fav?"이 날 탭을 만들었어요":"탭을 지웠어요 (적은 기록은 남아 있어요)")},
+  quickPhoto:id=>{quickId=id;$("#quick").click()},
+  photo:(id,b)=>lbOpen(b.dataset.src),
+  lbClose,lbPrev:()=>{lbI=(lbI-1+lbList.length)%lbList.length;lbShow()},lbNext:()=>{lbI=(lbI+1)%lbList.length;lbShow()},
+  openLetter:id=>{const l=D.letters.find(x=>x.id===id);if(!l)return;
+    openM(`<p class="mute">${fmt(l.date)} · ${esc(nm(other(l.from)))}에게</p><div class="lfull" ${E("l|"+l.id,"내용")}>${esc(l.text)}</div><p style="text-align:right;margin:0">from. ${esc(nm(l.from))}</p><div class="mfoot"><button class="btn edit" data-act="delLetter" data-id="${esc(l.id)}">삭제</button><button class="btn p" data-act="close">닫기</button></div>`)},
+  delLetter:id=>ask("이 편지를 지울까요?",()=>{D.letters=D.letters.filter(l=>l.id!==id);save();renderAll()}),
+  openGift:id=>{const g=D.gifts.find(x=>x.id===id);if(!g)return;
+    openM(`<h3 ${E("g|"+g.id+"|title","선물 이름",1)}>${esc(g.title)}</h3><p class="mute">${fmt(g.date)} · ${esc(nm(g.from))}가 ${esc(nm(other(g.from)))}에게</p>${g.photos.length?`<div class="pgrid" style="margin-top:14px">${g.photos.map(p=>`<span class="ph tile"><button data-act="giftPhoto" data-src="${esc(p)}"><img src="${esc(src(p))}" alt=""></button><button class="rmx edit" data-act="rmPhoto" data-src="${esc(p)}" aria-label="사진 빼기">✕</button></span>`).join("")}</div>`:""}${g.text||EDIT?`<p class="txt" ${E("g|"+g.id+"|text","메모")}>${esc(g.text)}</p>`:""}<div class="mfoot"><button class="btn edit" data-act="delGift" data-id="${esc(g.id)}">삭제</button><button class="btn edit" data-act="editGift" data-id="${esc(g.id)}">수정</button><button class="btn p" data-act="close">닫기</button></div>`)},
+  giftPhoto:(id,b)=>{closeM();lbOpen(b.dataset.src)},
+  editGift:id=>giftForm(D.gifts.find(g=>g.id===id)),
+  delGift:id=>ask("이 선물을 지울까요?",()=>{D.gifts=D.gifts.filter(g=>g.id!==id);save();renderAll()}),
+  toggleB:id=>{const b=D.bucket.find(x=>x.id===id);if(b){b.done=!b.done;save();renderAll()}},
+  delB:id=>{D.bucket=D.bucket.filter(b=>b.id!==id);save();renderAll()},
+  export:async()=>{const txt=JSON.stringify(await encryptObj(D,CK));
+    openM(`<h3>내보내기</h3><p class="mute">비밀번호로 잠긴 상태로 만들어져요. 깃허브 저장소에 <b>data.json</b>으로 올리면 비밀번호를 아는 사람만 지금 내용을 볼 수 있어요. 사진이 많으면 글이 아주 길어지니 '파일로 저장'을 쓰세요.</p><textarea id="exp" readonly style="min-height:160px;font:12px/1.4 monospace;margin-top:12px"></textarea><div class="mfoot"><button class="btn" data-act="close">닫기</button><button class="btn" id="cp">복사</button><button class="btn p" id="dl">파일로 저장</button></div>`);
+    $("#exp").value=txt.length>200000?txt.slice(0,200000)+"\n… (너무 길어서 일부만 보여요. '파일로 저장'이나 '복사'를 쓰세요)":txt;
+    $("#dl").onclick=()=>download("data.json",txt);
+    $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(txt);toast("복사했어요")}catch(e){$("#exp").select();toast("자동 복사가 막혀 있어요. 직접 복사해 주세요.")}}},
+  import:()=>{openM(`<h3>가져오기</h3><p class="mute">data.json 파일을 고르거나 내용을 붙여넣으세요.</p><input id="impF" type="file" accept=".json,application/json" style="margin-top:12px"><textarea id="imp" style="min-height:160px;font:12px/1.4 monospace;margin-top:10px"></textarea><div class="mfoot"><button class="btn" data-act="close">취소</button><button class="btn p" id="ok">불러오기</button></div>`);
+    $("#impF").onchange=async e=>{const f=e.target.files[0];if(f)$("#imp").value=await f.text()};
+    $("#ok").onclick=async()=>{try{let d=JSON.parse($("#imp").value);if(d&&d.ct)d=await decryptBlob(d,CK);if(!d.settings||!Array.isArray(d.memories))throw 0;D=normalize(d);save();closeM();renderAll();toast("불러왔어요")}catch(e){toast("형식이 맞지 않아요.")}}},
+  reset:()=>ask("이 브라우저의 수정본을 지우고 원본으로 돌아갈까요?",async()=>{try{await idbDel(KEY)}catch(e){}try{localStorage.removeItem(KEY)}catch(e){}hasDraft=false;D=clone(ORIGIN);renderAll();toast("원본으로 돌아왔어요")},"되돌리기")
+};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&acts[b.dataset.act]){e.preventDefault();acts[b.dataset.act](b.dataset.id,b)}});
+document.addEventListener("keydown",e=>{
+  if(!$("#lb").hidden){if(e.key==="Escape")lbClose();if(e.key==="ArrowLeft")acts.lbPrev();if(e.key==="ArrowRight")acts.lbNext();return}
+  if(e.key==="Escape"&&!modal.hidden)closeM();
+});
+$("#q").addEventListener("input",renderTL);
+$("#addb").addEventListener("submit",e=>{e.preventDefault();const t=$("#bin").value.trim();if(!t)return;D.bucket.push({id:uid(),text:t,done:false});$("#bin").value="";save();renderAll()});
+
+/* ===== 실시간 동기화 (Supabase) =====
+   데이터와 사진은 사이트 비밀번호로 암호화한 뒤 올라가요. Supabase에는 알아볼 수 없는 형태로만 저장돼요. */
+const SB_URL="https://gxdbxpypecnwxebpwhop.supabase.co",SB_KEY="sb_publishable_W9A6KhPb5TIHa8dcqEvY0g_sbnS2roP",SB_LIB="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js";
+let SB=null,SES=null,pushT=null,pushing=false,lastRev="",lastSeen="",remoteWaiting=null,chan=null;
+const sbKeyName="sb-"+(SB_URL.match(/\/\/([^.]+)/)||[])[1]+"-auth-token";
+let lastBadge=["내 폰만",""];function updBadge(){badge(lastBadge[0],lastBadge[1])}
+function badge(t,c){lastBadge=[t,c];const b=$("#syncBadge");if(!b)return;b.hidden=false;b.textContent=(ME&&D&&D.settings?nm(ME)+" · ":"")+t;b.className="sync"+(c?" "+c:"")}
+function loadLib(){return new Promise((res,rej)=>{if(window.supabase&&window.supabase.createClient)return res();const s=document.createElement("script");s.src=SB_LIB;s.onload=res;s.onerror=()=>rej(new Error("lib"));document.head.appendChild(s)})}
+async function sbInit(){
+  if(SB)return SB;await loadLib();
+  SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+  SB.auth.onAuthStateChange((ev,ses)=>{const had=!!SES;SES=ses;const w=ses&&ses.user&&ses.user.user_metadata&&ses.user.user_metadata.who;if((w==="a"||w==="b")&&w!==ME){ME=w;try{localStorage.setItem("couple-me",w)}catch(e){}}if(ses){startRealtime()}else{stopRealtime();badge("내 폰만")}if(had!==!!ses&&!modal.hidden&&$("#syncBox"))setTimeout(renderSyncBox,0)});
+  const {data}=await SB.auth.getSession();SES=data.session;return SB;
+}
+function startRealtime(){
+  if(chan||!SB)return;badge("연결 중…");
+  chan=SB.channel("archive-main").on("postgres_changes",{event:"*",schema:"public",table:"archive"},()=>pull()).subscribe(st=>{if(st==="SUBSCRIBED"){badge("함께 보는 중","on");pull(true)}else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT")badge("연결 끊김","err")});
+}
+function stopRealtime(){if(chan&&SB){SB.removeChannel(chan)}chan=null}
+async function pull(first){
+  if(!SB||!SES)return;
+  const {data,error}=await SB.from("archive").select("data,updated_at").eq("id","main").maybeSingle();
+  if(error){badge("연결 끊김","err");return}
+  if(!data){if(first)schedulePush(0);return}
+  if(data.updated_at===lastSeen)return;lastSeen=data.updated_at;
+  let obj;try{obj=await decryptBlob(JSON.parse(data.data),CK)}catch(e){badge("비밀번호 다름","err");toast("서버 데이터가 다른 비밀번호로 잠겨 있어요.");return}
+  if(obj._rev&&obj._rev===lastRev)return;
+  remoteWaiting=obj;applyRemote();
+}
+function applyRemote(){
+  if(!remoteWaiting)return;
+  const busy=!modal.hidden||(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("[data-e]"));
+  if(busy)return;
+  D=normalize(remoteWaiting);remoteWaiting=null;hasDraft=true;saveLocal();renderAll();badge("함께 보는 중","on");
+}
+function schedulePush(ms=700){if(!SB||!SES)return;clearTimeout(pushT);pushT=setTimeout(push,ms)}
+async function push(){
+  if(pushing){schedulePush(500);return}pushing=true;badge("저장 중…");
+  try{
+    await uploadInlinePhotos();
+    lastRev=uid();const blob=await encryptObj(Object.assign({},D,{_rev:lastRev}),CK);
+    const now=new Date().toISOString();
+    const {error}=await SB.from("archive").upsert({id:"main",data:JSON.stringify(blob),updated_at:now});
+    if(error)throw error;lastSeen=now;badge("함께 보는 중","on");
+  }catch(e){badge("저장 실패","err");toast("서버에 저장하지 못했어요. 잠시 뒤 다시 해볼게요.");schedulePush(8000)}
+  pushing=false;
+}
+/* 사진: 이 기기에만 있는 사진(data:)을 암호화해서 저장 공간으로 옮기고 sb:경로로 바꿔요 */
+function eachPhotoList(fn){D.memories.forEach(m=>{fn(m.photos);fn(m.detail.photos)});D.gifts.forEach(g=>fn(g.photos))}
+async function uploadInlinePhotos(){
+  const todo=new Set();eachPhotoList(a=>a.forEach(p=>{if(String(p).startsWith("data:"))todo.add(p)}));D.album.forEach(a=>{if(a.type!=="video"&&a.src.startsWith("data:"))todo.add(a.src)});
+  if(!todo.size)return;let n=0;
+  for(const p of todo){
+    badge("사진 올리는 중 "+(++n)+"/"+todo.size);
+    const bin=Uint8Array.from(atob(p.split(",")[1]),c=>c.charCodeAt(0)),iv=crypto.getRandomValues(new Uint8Array(12));
+    const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},CK,bin)),path=uid()+uid()+".bin";
+    const {error}=await SB.storage.from("photos").upload(path,new Blob([iv,ct],{type:"application/octet-stream"}));
+    if(error)throw error;
+    const ref="sb:"+path;if(D.photoBy[pkey(p)]){D.photoBy[ref]=D.photoBy[pkey(p)];delete D.photoBy[pkey(p)]}SBC.set(ref,URL.createObjectURL(new Blob([bin],{type:"image/jpeg"})));
+    eachPhotoList(a=>{for(let i=0;i<a.length;i++)if(a[i]===p)a[i]=ref});D.album.forEach(a=>{if(a.src===p)a.src=ref});
+  }
+  saveLocal();
+}
+const SBI=new Map();
+async function loadSbPhoto(ref){
+  if(SBC.has(ref))return SBC.get(ref);if(SBI.has(ref))return SBI.get(ref);
+  const pr=(async()=>{
+    if(!SB)await sbInit();if(!SES)throw new Error("login");
+    const {data,error}=await SB.storage.from("photos").download(ref.slice(3));if(error)throw error;
+    const buf=new Uint8Array(await data.arrayBuffer()),pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},CK,buf.slice(12));
+    const u=URL.createObjectURL(new Blob([pt],{type:"image/jpeg"}));SBC.set(ref,u);return u;
+  })();SBI.set(ref,pr);pr.catch(()=>SBI.delete(ref));return pr;
+}
+function hydrate(){
+  if(!SBQ.size&&!document.querySelector('img[src^="data:image/svg+xml"]'))return;SBQ.clear();
+  document.querySelectorAll('img[src^="data:image/svg+xml"]').forEach(img=>{
+    const m=decodeURIComponent(img.getAttribute("src")).match(/<!--(sb:[^>]+?)-->/);if(!m)return;
+    loadSbPhoto(m[1]).then(u=>{if(img.isConnected)img.src=u}).catch(()=>{});
+  });
+}
+new MutationObserver(()=>{clearTimeout(hydrate.t);hydrate.t=setTimeout(hydrate,60)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]});
+function sbRemove(ref){if(SB&&SES)SB.storage.from("photos").remove([ref.slice(3)]).catch(()=>{})}
+function renderSyncBox(){
+  const box=$("#syncBox");if(!box)return;
+  if(SES){box.innerHTML=`<p class="mute" style="font-size:14px"><b style="color:var(--ink)">${esc(nm(meK()))}</b> · ${esc(SES.user.email||"")}로 로그인됨. 고친 내용이 상대 화면에도 바로 반영돼요.</p><div class="mfoot" style="justify-content:flex-start;margin-top:8px"><button class="btn s" data-act="syncNow">지금 동기화</button><button class="btn s" data-act="syncOut">로그아웃</button></div>`;return}
+  box.innerHTML=`<p class="mute" style="font-size:14px">둘이 각자 이메일로 로그인하면 고친 내용과 사진이 서로 바로 보여요. 처음 한 번은 '처음이면 가입'을 눌러요.</p>
+  <form id="sbf" style="display:grid;gap:8px;margin-top:8px"><div class="seg"><label><input type="radio" name="sbwho" value="a" ${ME!=="b"?"checked":""}>${esc(D.settings.name1)}</label><label><input type="radio" name="sbwho" value="b" ${ME==="b"?"checked":""}>${esc(D.settings.name2)}</label></div><input id="sb_em" type="email" autocomplete="email" placeholder="이메일" aria-label="이메일"><input id="sb_pw" type="password" autocomplete="current-password" placeholder="로그인 비밀번호 (6자 이상)" aria-label="로그인 비밀번호">
+  <div class="mfoot" style="justify-content:flex-start;margin-top:0"><button class="btn p s" id="sb_in">로그인</button><button type="button" class="btn s" id="sb_up">처음이면 가입</button></div><p class="mute" id="sb_msg" style="font-size:13px;min-height:1.2em"></p></form>`;
+  const go=async up=>{const em=$("#sb_em").value.trim(),pw=$("#sb_pw").value,msg=$("#sb_msg"),wk=(mb.querySelector("[name=sbwho]:checked")||{}).value||"a";if(!em||pw.length<6){msg.textContent="이메일과 6자 이상 비밀번호를 넣어주세요.";return}
+    msg.textContent="연결 중…";
+    try{await sbInit();const r=up?await SB.auth.signUp({email:em,password:pw,options:{data:{who:wk}}}):await SB.auth.signInWithPassword({email:em,password:pw});
+      if(r.error)throw r.error;if(up&&!r.data.session){msg.textContent="가입 확인 메일을 보냈어요. 메일의 링크를 누른 뒤 로그인하세요.";return}
+      setMe(wk);toast(nm(wk)+"(으)로 로그인했어요");renderSyncBox()}
+    catch(e){const t=String(e&&e.message||e);msg.textContent=/Invalid login/i.test(t)?"이메일이나 비밀번호가 맞지 않아요.":/not allowed|disabled/i.test(t)?"가입이 막혀 있어요.":/lib/.test(t)?"연결 도구를 불러오지 못했어요. 인터넷을 확인해 주세요.":/fetch|network/i.test(t)?"Supabase에 연결하지 못했어요. 인터넷이나 프로젝트가 일시정지됐는지 확인해 주세요.":"실패했어요: "+t}};
+  $("#sbf").onsubmit=e=>{e.preventDefault();go(false)};$("#sb_up").onclick=()=>go(true);
+}
+async function syncBoot(){
+  let has=false;try{has=!!localStorage.getItem(sbKeyName)}catch(e){}
+  if(!has){badge("내 폰만");return}
+  try{await sbInit();if(SES)startRealtime();else badge("내 폰만")}catch(e){badge("연결 끊김","err")}
+}
+
+/* ===== 시작 ===== */
+async function start(){
+  try{const r=await fetch("data.json",{cache:"no-store"});if(r.ok){const j=await r.json();ORIGIN=normalize(j&&j.ct?await decryptBlob(j,CK):j)}}catch(e){}
+  let saved=null;
+  try{saved=await idbGet(KEY)}catch(e){}
+  if(!saved){try{saved=localStorage.getItem(KEY)}catch(e){}}
+  try{saved=saved?JSON.parse(saved):null}catch(e){saved=null}
+  if(saved&&saved.settings){D=normalize(saved);hasDraft=true}else D=clone(ORIGIN);
+  renderAll();
+}
+D=clone(ORIGIN);
+async function unlock(key){ORIGIN=normalize(await decryptBlob(LOCKED,key));CK=key;D=clone(ORIGIN);document.body.classList.remove("locked");$("#lock").hidden=true;renderAll();route();await start();route();syncBoot()}
+async function boot(){
+  try{const k=localStorage.getItem(KK);if(k){await unlock(await crypto.subtle.importKey("raw",ub64(k),"AES-GCM",true,["encrypt","decrypt"]));return}}catch(e){try{localStorage.removeItem(KK)}catch(_){}}
+  $("#lock").hidden=false;setTimeout(()=>$("#lk_pw").focus(),50);
+}
+$("#lockForm").addEventListener("submit",async e=>{e.preventDefault();
+  const pw=$("#lk_pw").value,btn=$("#lk_btn"),msg=$("#lk_msg");if(!pw)return;
+  if(!window.crypto||!crypto.subtle){msg.textContent="이 브라우저에서는 열 수 없어요. https 주소로 들어와 주세요.";return}
+  btn.disabled=true;btn.textContent="여는 중…";msg.textContent="";
+  try{const key=await deriveKey(pw,LOCKED);await unlock(key);$("#lk_pw").value="";
+    if($("#lk_rem").checked){try{localStorage.setItem(KK,b64(await crypto.subtle.exportKey("raw",key)))}catch(_){}}}
+  catch(err){msg.textContent="비밀번호가 맞지 않아요.";$("#lk_pw").select()}
+  btn.disabled=false;btn.textContent="열기";
+});
+boot();
+}
+</script>
+</body>
+</html>
